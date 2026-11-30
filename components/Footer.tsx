@@ -15,7 +15,7 @@ export default function Footer() {
           <Link href="/inventory" className="hover:text-green transition-colors">INVENTORY</Link>
           <Link href="/task" className="hover:text-green transition-colors">WAITLIST</Link>
         </div>
-        <div className="text-[10px] text-zinc-400/50 uppercase">
+        <div className="text-[11px] text-zinc-300 uppercase">
           MINT ON OPENSEA · UTILITY ON THIS LAB
         </div>
       </div>

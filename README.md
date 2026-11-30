@@ -177,6 +177,44 @@ gated on the contracts existing:
 The ABI in `lib/lab-contracts.ts` is a prepared draft: function names and
 argument order MUST match the deployed Lab contract, or the calls revert.
 
+## Performance & readability
+
+- Background videos: two `<video>` elements (desktop / mobile) with the
+  same responsive classes, but NO `autoPlay` attribute — the effect in
+  `components/BackgroundEffects.tsx` plays only the visible one via
+  `matchMedia('(min-width: 768px)')`. `autoPlay` would make the browser
+  fetch both videos on every page (~584 KB wasted on mobile). The visible
+  behaviour is identical: the right video plays on mount, on visibility
+  change, and on breakpoint flip.
+- Lab layer overlays served to the browser (`public/images/vials/layers/`)
+  are 640x960, not 1280x1920 — the preview canvas draws at 320x480, so the
+  smaller files are visually identical (verified: 0.37 mean abs diff).
+  The source set in `assets/nft/layers/` stays 1280x1920 for the NFT
+  pipeline.
+- Text scale: labels 11px, reading text (paragraphs, descriptions, hints)
+  13px with looser tracking (`tracking-wide`) and `text-zinc-300`; micro
+  captions 10px. The green lab look (Bangers + Share Tech Mono) is
+  unchanged — only sizes, tracking, and contrast moved.
+- Background music (`public/audio/music.mp3`, 2.9 MB) is `preload="none"`
+  and only downloads when the user presses play.
+
+## Icons
+
+- One icon language site-wide: outline icons on a 24x24 grid, 1.5px
+  stroke, green — the same language as the bottom-nav SVGs.
+  `components/PfpIcon.tsx` is the only place that styles them: `PfpIcon`
+  (a bordered, glowing chip for section/step/phase marks) and
+  `PfpIconInline` (bare icon inside text rows and buttons).
+- Icons come from `lucide-react` (already a dependency, tree-shaken — only
+  imported icons ship). Curated per spot for the plague/lab theme:
+  Biohazard, FlaskConical, Syringe, Dna, Droplet, Shield, Zap, Coins,
+  Trophy, Crown, Users, Share2, Link2, Wallet, Mail, AtSign, CalendarDays,
+  History, Package, Lock, Clock, Eye, Heart, Repeat2, MessageCircle,
+  ArrowUpCircle, QrCode. `PanelCard` takes an optional `icon` prop.
+- Do not add emoji icons or a second icon library. If a spot needs an
+  icon that lucide does not have, draw one inline SVG in the same
+  24x24 / 1.5px style instead of importing another set.
+
 ## Repository map
 
 ```

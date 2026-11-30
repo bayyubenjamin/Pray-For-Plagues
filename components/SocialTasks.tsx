@@ -6,6 +6,16 @@ import { TASKS } from "@/lib/points";
 import { loadSocialDone, markSocialDone } from "@/lib/social-progress";
 import { loadWaitlist } from "@/lib/waitlist-local";
 import { loadPlayer } from "@/lib/points";
+import type { LucideIcon } from "lucide-react";
+import { AtSign, Heart, MessageCircle, Repeat2 } from "lucide-react";
+import { PfpIconInline } from "@/components/PfpIcon";
+
+const TASK_ICONS: Record<string, LucideIcon> = {
+  follow_x: AtSign,
+  like_post: Heart,
+  repost_post: Repeat2,
+  comment_post: MessageCircle,
+};
 
 type Task = { id: string; label: string; href: string; points: number };
 
@@ -79,7 +89,7 @@ export default function SocialTasks({ enabled = false }: { enabled?: boolean }) 
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-tech text-[10px] tracking-[0.2em] text-zinc-400 mb-1">
+      <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-300 mb-1">
         {doneCount}/{tasks.length} DONE — EACH TASK OPENS X, THEN CHECKS AFTER 10S
       </p>
       {tasks.map((action, i) => {
@@ -99,15 +109,16 @@ export default function SocialTasks({ enabled = false }: { enabled?: boolean }) 
             }`}
           >
             <span className="font-tech text-xs text-zinc-500 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+            <PfpIconInline icon={TASK_ICONS[action.id] ?? AtSign} size={16} className="text-green" />
             <span className="flex-1 min-w-0">
               <span className="block font-tech text-sm tracking-widest text-white">{action.label}</span>
-              <span className="block font-tech text-[10px] tracking-widest text-zinc-400 mt-0.5">
+              <span className="block font-tech text-[11px] tracking-widest text-zinc-300 mt-0.5">
                 {HINTS[action.id] || ""}
               </span>
             </span>
             <span className="font-tech text-xs tracking-widest text-green shrink-0">+{action.points} PTS</span>
             <span
-              className={`font-tech text-[10px] tracking-widest shrink-0 w-[74px] text-right ${
+              className={`font-tech text-[11px] tracking-widest shrink-0 w-[74px] text-right ${
                 isDone ? "text-green" : "text-zinc-400"
               }`}
             >

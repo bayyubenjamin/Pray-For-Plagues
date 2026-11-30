@@ -61,11 +61,13 @@ export default function BackgroundEffects() {
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-black flex items-center justify-center">
-      {/* 1. Video for desktop — poster first, video lazy so it never blocks render */}
+      {/* 1. Video for desktop — poster first, video lazy so it never blocks render.
+          No autoPlay attribute: the effect below plays ONLY the visible
+          video, so the hidden one never downloads (autoPlay would make the
+          browser fetch both). */}
       <div className="absolute inset-0 w-full h-full overflow-hidden hidden md:block">
         <video
           ref={desktopRef}
-          autoPlay
           loop
           muted
           playsInline
@@ -81,7 +83,6 @@ export default function BackgroundEffects() {
       <div className="absolute inset-0 w-full h-full overflow-hidden block md:hidden">
         <video
           ref={mobileRef}
-          autoPlay
           loop
           muted
           playsInline

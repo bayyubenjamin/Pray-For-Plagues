@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAccount, useConnect, useDisconnect, useChainId, useSwitchChain } from "wagmi";
 import { formatAddress } from "@/lib/utils";
+import { QrCode, Wallet } from "lucide-react";
+import { PfpIconInline } from "@/components/PfpIcon";
 import { robinhoodChain, walletConnectEnabled } from "@/lib/config";
 import { completeTask, loadPlayer } from "@/lib/points";
 import { loadWaitlist } from "@/lib/waitlist-local";
@@ -147,13 +149,13 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
 
   const help = (
     <div className="mt-2 w-72 max-w-[80vw] border border-green/30 bg-black p-4 text-left">
-      <p className="font-tech text-[10px] tracking-widest text-green">NO WALLET DETECTED</p>
+      <p className="font-tech text-[11px] tracking-widest text-green">NO WALLET DETECTED</p>
       {isMobile ? (
-        <p className="mt-2 font-tech text-[11px] leading-relaxed text-zinc-300">
+        <p className="mt-2 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300">
           OPEN THIS SITE FROM YOUR WALLET APP BROWSER — METAMASK, OKX, OR RAINBOW — THEN TAP CONNECT AGAIN.
         </p>
       ) : (
-        <p className="mt-2 font-tech text-[11px] leading-relaxed text-zinc-300">
+        <p className="mt-2 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300">
           INSTALL THE METAMASK EXTENSION, REFRESH THE PAGE, THEN TAP CONNECT AGAIN.
         </p>
       )}
@@ -169,7 +171,7 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           SCAN QR — WALLETCONNECT
         </button>
       ) : (
-        <p className="mt-2 font-tech text-[10px] leading-relaxed tracking-widest text-zinc-400">
+        <p className="mt-2 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300">
           WALLETCONNECT (QR) IS NOT SET UP YET — IT NEEDS A PROJECT ID.
         </p>
       )}
@@ -200,11 +202,11 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           <button
             type="button"
             onClick={() => disconnect()}
-            className="font-tech text-[10px] tracking-widest text-zinc-400 hover:text-green"
+            className="font-tech text-[11px] tracking-widest text-zinc-300 hover:text-green"
           >
             DISCONNECT {formatAddress(address)}
           </button>
-          {(notice || errorNotice) && <p className="font-tech text-[10px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
+          {(notice || errorNotice) && <p className="font-tech text-[11px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
         </div>
       );
     }
@@ -218,7 +220,7 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
         </button>
         {showDropdown && (
           <div className="absolute right-0 mt-2 w-52 bg-deep border border-green/30 panel-border z-50">
-            <div className="p-2 border-b border-green/20 text-[10px] text-zinc-400 uppercase tracking-widest">
+            <div className="p-2 border-b border-green/20 text-[11px] text-zinc-300 uppercase tracking-widest">
               ROBINHOOD CHAIN
             </div>
             <Link href="/profile" onClick={() => setShowDropdown(false)} className="block w-full text-left px-4 py-3 text-xs text-white hover:bg-darkGreen">
@@ -244,7 +246,8 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
 
   return (
     <div className="relative flex flex-col items-end gap-1 max-w-[240px]">
-      <button onClick={handleConnect} disabled={isPending} className="px-4 py-2 border border-green text-green bg-black hover:bg-darkGreen font-tech uppercase text-xs sm:text-sm tracking-wider box-aura disabled:opacity-50">
+      <button onClick={handleConnect} disabled={isPending} className="px-4 py-2 border border-green text-green bg-black hover:bg-darkGreen font-tech uppercase text-xs sm:text-sm tracking-wider box-aura disabled:opacity-50 inline-flex items-center gap-2">
+        <PfpIconInline icon={Wallet} size={16} />
         {isPending ? "CONNECTING..." : "CONNECT WALLET"}
       </button>
       {walletConnectEnabled && (
@@ -252,13 +255,14 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           type="button"
           onClick={handleWalletConnect}
           disabled={isPending}
-          className="font-tech text-[10px] tracking-widest text-zinc-400 hover:text-green disabled:opacity-50"
+          className="font-tech text-[11px] tracking-widest text-zinc-300 hover:text-green disabled:opacity-50 inline-flex items-center gap-1.5"
         >
+          <PfpIconInline icon={QrCode} size={13} />
           OR SCAN QR — WALLETCONNECT
         </button>
       )}
-      {mismatch && <p className="font-tech text-[10px] text-red-500 tracking-widest text-right">{mismatch}</p>}
-      {(notice || errorNotice) && <p className="font-tech text-[10px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
+      {mismatch && <p className="font-tech text-[11px] text-red-500 tracking-widest text-right">{mismatch}</p>}
+      {(notice || errorNotice) && <p className="font-tech text-[11px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
       {showHelp && help}
     </div>
   );

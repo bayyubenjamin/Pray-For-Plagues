@@ -2,6 +2,8 @@ import SectionTitle from "@/components/SectionTitle";
 import NftPreviewGrid from "@/components/NftPreviewGrid";
 import ScrollReveal from "@/components/ScrollReveal";
 import EnterLabButton from "@/components/EnterLabButton";
+import { PfpIcon } from "@/components/PfpIcon";
+import { Biohazard } from "lucide-react";
 import ProtocolRoadmap from "@/components/ProtocolRoadmap";
 import { OPENSEA_MINT } from "@/lib/protocol";
 import Link from "next/link";
@@ -11,6 +13,7 @@ export default function Home() {
     <div className="flex flex-col items-center w-full">
       <section className="w-full min-h-screen flex flex-col items-center justify-center px-4 relative overflow-hidden">
         <ScrollReveal className="text-center max-w-4xl mx-auto z-20 flex flex-col items-center gap-4 sm:gap-6 mt-16 sm:mt-0">
+          <PfpIcon icon={Biohazard} size={20} className="animate-hero-rise" />
           <h1 className="animate-hero-rise font-bangers text-5xl sm:text-7xl md:text-[5.5rem] text-green tracking-wider text-aura leading-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
             PRAY FOR PLAGUES
           </h1>

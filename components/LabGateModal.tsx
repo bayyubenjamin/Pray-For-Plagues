@@ -49,7 +49,7 @@ export default function LabGateModal({
         ) : (
           <div className="flex flex-col gap-5 pt-4">
             <p className="font-bangers text-3xl text-green text-aura tracking-widest">ENTER LAB</p>
-            <p className="font-tech text-[10px] text-zinc-400 tracking-widest">JOIN WAITLIST FOR OPENSEA ACCESS.</p>
+            <p className="font-tech text-[11px] text-zinc-300 tracking-widest">JOIN WAITLIST FOR OPENSEA ACCESS.</p>
             <WaitlistForm xHandle={xHandle || loadPlayer().xHandle} />
           </div>
         )}

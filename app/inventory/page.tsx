@@ -12,6 +12,8 @@ import { STRAIN_PREVIEW } from "@/lib/mockData";
 import { AntidoteNFT } from "@/lib/types";
 import { formatAddress } from "@/lib/utils";
 import { useOwnedVials } from "@/lib/useOwnedVials";
+import { PfpIcon } from "@/components/PfpIcon";
+import { Coins, FlaskConical, Layers, Link2, Package, Wallet } from "lucide-react";
 
 // Loaded on demand only — the modal chunk stays out of the first load.
 const NftDetailModal = dynamic(() => import("@/components/NftDetailModal"), { ssr: false });
@@ -40,15 +42,15 @@ export default function InventoryPage() {
       <SectionTitle title="INVENTORY" subtitle="HELD VIALS ONLY — UPGRADE AND EXTRACT LIVE IN THE LAB" />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-8">
-        <PanelCard title="WALLET" compact>
+        <PanelCard title="WALLET" icon={Wallet} compact>
           <p className="font-tech text-sm text-green tracking-widest truncate">
             {isConnected && address ? formatAddress(address) : "—"}
           </p>
         </PanelCard>
-        <PanelCard title="VIALS" compact>
+        <PanelCard title="VIALS" icon={Package} compact>
           <p className="font-bangers text-3xl text-green text-aura leading-none">{ownedCount}</p>
         </PanelCard>
-        <PanelCard title="NETWORK" compact>
+        <PanelCard title="NETWORK" icon={Link2} compact>
           <p className="font-tech text-sm text-green tracking-widest">ROBINHOOD 4663</p>
         </PanelCard>
       </div>
@@ -77,15 +79,15 @@ export default function InventoryPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-6">
                 <div>
-                  <p className="font-tech text-[10px] tracking-widest text-zinc-300">SUPPLY</p>
+                  <p className="font-tech text-[11px] tracking-widest text-zinc-300">SUPPLY</p>
                   <p className="font-bangers text-2xl text-green leading-none mt-1">{SUPPLY.toLocaleString()}</p>
                 </div>
                 <div>
-                  <p className="font-tech text-[10px] tracking-widest text-zinc-300">IN THIS WALLET</p>
+                  <p className="font-tech text-[11px] tracking-widest text-zinc-300">IN THIS WALLET</p>
                   <p className="font-bangers text-2xl text-green leading-none mt-1">{ownedCount}</p>
                 </div>
                 <div>
-                  <p className="font-tech text-[10px] tracking-widest text-zinc-300">STATUS</p>
+                  <p className="font-tech text-[11px] tracking-widest text-zinc-300">STATUS</p>
                   <p className="font-tech text-sm text-green tracking-widest mt-2">{statusText}</p>
                 </div>
               </div>
@@ -123,37 +125,40 @@ export default function InventoryPage() {
                   />
                 </div>
                 <div className="p-2 flex items-center justify-between gap-2">
-                  <span className="font-tech text-[10px] tracking-widest text-green">{spec.rarity}</span>
-                  <span className="font-tech text-[10px] tracking-widest text-zinc-300">{spec.supply.toLocaleString()}</span>
+                  <span className="font-tech text-[11px] tracking-widest text-green">{spec.rarity}</span>
+                  <span className="font-tech text-[11px] tracking-widest text-zinc-300">{spec.supply.toLocaleString()}</span>
                 </div>
               </button>
             ))}
           </div>
-          <p className="mt-3 font-tech text-[10px] tracking-widest text-zinc-400">TAP A VIAL FOR FULL DETAILS</p>
+          <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-300">TAP A VIAL FOR FULL DETAILS</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-3">
           {[
             {
               title: "HOLD",
+              icon: Package,
               body: "The vial is the collectible. Traits and rarity live on the token after mint.",
             },
             {
               title: "EXTRACT",
+              icon: Coins,
               body: "$PLAGUES is planned to be claimed from a vial you own. The token is not live — see the Lab.",
             },
             {
               title: "UPGRADE",
+              icon: FlaskConical,
               body: "Lab raises a held vial's rarity — purity, stability and potency, paid in $PLAGUES + points. No upgrade is live yet — see the Lab.",
             },
           ].map((item) => (
-            <PanelCard key={item.title} title={item.title}>
+            <PanelCard key={item.title} title={item.title} icon={item.icon}>
               <p className="font-tech text-sm leading-relaxed text-zinc-300">{item.body}</p>
             </PanelCard>
           ))}
         </div>
 
-        <PanelCard title="RARITY BANDS">
+        <PanelCard title="RARITY BANDS" icon={Layers}>
           <p className="mb-4 font-tech text-sm leading-relaxed text-zinc-300">
             Planned distribution for {SUPPLY.toLocaleString()} vials. Multipliers and Lab rules will be published with the contracts — not before.
           </p>
@@ -179,7 +184,8 @@ export default function InventoryPage() {
           </div>
         </PanelCard>
 
-        <div className="border border-dashed border-green/20 px-6 py-14 text-center">
+        <div className="border border-dashed border-green/20 px-6 py-14 text-center flex flex-col items-center">
+          <PfpIcon icon={Package} className="mb-4" />
           <p className="font-tech text-xs tracking-[0.3em] text-zinc-300">OWNED</p>
           <p className="mt-3 font-bangers text-3xl text-green tracking-wide">
             {ownedCount > 0 ? `${ownedCount} VIAL${ownedCount > 1 ? "S" : ""} IN WALLET` : "NO VIALS IN WALLET"}
