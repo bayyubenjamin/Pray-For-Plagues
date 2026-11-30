@@ -140,7 +140,7 @@ export default function NftDetailModal({
             <div>
               <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-300">PLANNED DISTRIBUTION — 2,000 VIALS</p>
               <p className="mt-1 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300">
-                MULTIPLIERS AND LAB RULES WILL BE PUBLISHED WITH THE CONTRACTS — NOT BEFORE.
+                LAB RULES COME WITH THE CONTRACTS.
               </p>
               <table className="mt-3 w-full text-left font-tech">
                 <thead>

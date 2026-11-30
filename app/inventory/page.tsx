@@ -75,7 +75,7 @@ export default function InventoryPage() {
               <p className="font-tech text-xs tracking-[0.25em] text-zinc-300">COLLECTION</p>
               <h3 className="mt-2 font-bangers text-3xl sm:text-4xl text-green tracking-wide">ANTIDOTE VIALS</h3>
               <p className="mt-4 max-w-xl font-tech text-sm leading-relaxed text-zinc-300">
-                A vial is an NFT on Robinhood Chain. Inventory lists only tokens in the connected wallet. Mint and secondary sales stay on OpenSea. This page does not mint.
+                A vial is an NFT on Robinhood Chain. This page lists only tokens in the connected wallet — minting happens on OpenSea.
               </p>
               <div className="mt-6 flex flex-wrap gap-6">
                 <div>
@@ -144,12 +144,12 @@ export default function InventoryPage() {
             {
               title: "EXTRACT",
               icon: Coins,
-              body: "$PLAGUES is planned to be claimed from a vial you own. The token is not live — see the Lab.",
+              body: "Claim $PLAGUES from a vial you own. Token not live yet — see the Lab.",
             },
             {
               title: "UPGRADE",
               icon: FlaskConical,
-              body: "Lab raises a held vial's rarity — purity, stability and potency, paid in $PLAGUES + points. No upgrade is live yet — see the Lab.",
+              body: "Lab raises a held vial's rarity — purity, stability, potency — paid in $PLAGUES + points. Not live yet.",
             },
           ].map((item) => (
             <PanelCard key={item.title} title={item.title} icon={item.icon}>
@@ -160,7 +160,7 @@ export default function InventoryPage() {
 
         <PanelCard title="RARITY BANDS" icon={Layers}>
           <p className="mb-4 font-tech text-sm leading-relaxed text-zinc-300">
-            Planned distribution for {SUPPLY.toLocaleString()} vials. Multipliers and Lab rules will be published with the contracts — not before.
+            Planned distribution for {SUPPLY.toLocaleString()} vials. Lab rules come with the contracts.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-left font-tech text-sm">
@@ -190,10 +190,10 @@ export default function InventoryPage() {
           <p className="mt-3 font-bangers text-3xl text-green tracking-wide">
             {ownedCount > 0 ? `${ownedCount} VIAL${ownedCount > 1 ? "S" : ""} IN WALLET` : "NO VIALS IN WALLET"}
           </p>
-          <p className="mt-3 font-tech text-xs text-zinc-300 tracking-widest">CONNECT A WALLET THAT HOLDS ONE AFTER MINT</p>
+          <p className="mt-3 font-tech text-xs text-zinc-300 tracking-widest">CONNECT A WALLET THAT HOLDS ONE</p>
           <p className="mt-2 font-tech text-xs text-zinc-300/70 tracking-widest">
             {owned.status === "not-minted"
-              ? "COLLECTION NOT DEPLOYED YET — OWNERSHIP IS CHECKED ON-CHAIN AS SOON AS THE CONTRACT EXISTS"
+              ? "COLLECTION NOT DEPLOYED YET — OWNERSHIP IS CHECKED ON-CHAIN ONCE THE CONTRACT EXISTS"
               : owned.status === "live"
                 ? "BALANCE READ ON-CHAIN FROM THE ROBINHOOD RPC"
                 : owned.status === "error"

@@ -215,6 +215,16 @@ argument order MUST match the deployed Lab contract, or the calls revert.
   icon that lucide does not have, draw one inline SVG in the same
   24x24 / 1.5px style instead of importing another set.
 
+## Copy
+
+- Short, dense, one idea per line. Say it once — never repeat the same
+  fact in a description, a hint, and a button on the same screen.
+- Numbers that already appear in a stat card are not repeated in the
+  text below it. A "TBA" cost is just "TBA" — the sealed state is
+  already explained by the button.
+- Avoid nested boxes: one panel, one border. A table inside a panel
+  uses divider lines only, no second outer border.
+
 ## Repository map
 
 ```

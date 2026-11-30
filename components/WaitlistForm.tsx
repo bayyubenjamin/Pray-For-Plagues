@@ -92,7 +92,7 @@ export default function WaitlistForm({
       setStatus("ok");
       setMessage(
         json.referralPending
-          ? "JOINED. REFERRAL RECORDED — +200 TO YOUR INVITER WHEN YOU FINISH 4 SOCIAL TASKS."
+          ? "JOINED. REFERRAL RECORDED — +200 TO YOUR INVITER AFTER 4 TASKS."
           : "YOU ARE ON THE WAITLIST."
       );
     } catch (err) {
@@ -127,7 +127,7 @@ export default function WaitlistForm({
     <div className="w-full flex flex-col gap-4">
       {hideSocialTasks ? (
         <p className="font-tech text-[11px] text-zinc-300 tracking-widest leading-relaxed">
-          PASTE WALLET + EMAIL. ONE X = ONE WALLET = ONE EMAIL — LOCKED AFTER JOIN.
+          ONE X = ONE WALLET = ONE EMAIL — LOCKED AFTER JOIN.
         </p>
       ) : (
         <ol className="font-tech text-[11px] text-zinc-300 tracking-widest leading-relaxed space-y-1">

@@ -160,7 +160,7 @@ export default function ProfilePage() {
               <StatusBadge ok={Boolean(profile?.email)} label={profile?.email ? "ON FILE" : "NOT SET"} />
             </div>
             <p className="mt-1 font-tech text-sm text-green tracking-widest break-all">
-              {profile?.email || "NOT JOINED YET — JOIN THE WAITLIST ON TASK"}
+              {profile?.email || "JOIN THE WAITLIST ON TASK"}
             </p>
           </div>
 

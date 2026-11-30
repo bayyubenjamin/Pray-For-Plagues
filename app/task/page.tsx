@@ -243,8 +243,7 @@ export default function TaskPage() {
           <div className="h-full progress-bar-fill transition-all duration-500" style={{ width: `${progress}%` }} />
         </div>
         <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-300">
-          {stats.taskDone} OF {stats.taskMax} TASKS DONE
-          {joined ? " — YOU ARE ON THE WAITLIST" : " — FINISH THE STEPS BELOW TO JOIN"}
+          {joined ? "YOU ARE ON THE WAITLIST" : "FINISH THE STEPS BELOW TO JOIN"}
         </p>
         <p className="mt-2 font-tech text-[11px] tracking-widest text-green">NEXT TIER — {nextTier}</p>
       </div>
@@ -257,7 +256,6 @@ export default function TaskPage() {
             {earlierPoints > 0 && (
               <div className="flex items-baseline justify-between gap-3 py-2 border-b border-green/10">
                 <span className="font-tech text-[11px] tracking-widest text-white">EARLIER ACTIVITY</span>
-                <span className="font-tech text-[11px] tracking-widest text-zinc-300">BEFORE LEDGER</span>
                 <span className="font-tech text-xs tracking-widest text-green shrink-0">+{earlierPoints} PTS</span>
               </div>
             )}
@@ -271,7 +269,7 @@ export default function TaskPage() {
           </div>
         )}
         <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-300">
-          TOTAL — {stats.points} PTS · EVERY POINT IS RECORDED SERVER-SIDE
+          TOTAL — {stats.points} PTS
         </p>
       </PanelCard>
 
@@ -301,7 +299,7 @@ export default function TaskPage() {
         num="02"
         icon={Users}
         title="SOCIAL TASKS"
-        desc="FOLLOW, LIKE, REPOST, COMMENT. EACH ONE OPENS X AND CHECKS AFTER 10 SECONDS."
+        desc="FOLLOW, LIKE, REPOST, COMMENT — EACH OPENS X, CHECKS AFTER 10S."
         locked={!handle}
         lockedNote="CONNECT X IN STEP 01 TO START."
       >
@@ -312,7 +310,7 @@ export default function TaskPage() {
         num="03"
         icon={FlaskConical}
         title="JOIN WAITLIST"
-        desc="PASTE YOUR WALLET AND EMAIL. LOCKED AFTER YOU JOIN — NO CHANGES."
+        desc="PASTE YOUR WALLET AND EMAIL. LOCKED AFTER JOIN."
         locked={!handle}
         lockedNote="CONNECT X IN STEP 01 TO JOIN."
       >
@@ -323,12 +321,12 @@ export default function TaskPage() {
         num="04"
         icon={Share2}
         title="REFER + CLIMB"
-        desc="SHARE YOUR LINK. EACH VALID REFERRAL IS +200 POINTS — PAID WHEN THE INVITEE FINISHES 4 SOCIAL TASKS."
+        desc="SHARE YOUR LINK. +200 PER VALID REFERRAL."
         locked={!joined}
         lockedNote="JOIN THE WAITLIST IN STEP 03 TO GET YOUR LINK."
       >
         <p className="font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300 mb-4">
-          VALID — INVITEE FINISHED 4 SOCIAL TASKS, +200 PAID · PENDING — INVITEE HAS NOT FINISHED 4 TASKS YET
+          VALID = INVITEE DID 4 TASKS · PENDING = NOT YET
         </p>
         <div className="grid grid-cols-2 gap-2 mb-4">
           <div className="border border-green/20 p-3">
@@ -361,7 +359,7 @@ export default function TaskPage() {
 
       <PanelCard title="LEADERBOARD" icon={Trophy} id="board" className="overflow-hidden p-0 sm:p-0">
         <p className="font-tech text-[11px] tracking-widest text-zinc-300 px-5 pt-5 mb-3">
-          TOP 10{stats.totalMembers > 0 ? ` OF ${stats.totalMembers}` : ""} · OPENSEA WINDOWS · 1–50 PATIENT ZERO · 51–250 QUARANTINE
+          TOP 10{stats.totalMembers > 0 ? ` OF ${stats.totalMembers}` : ""} · 1–50 PATIENT ZERO · 51–250 QUARANTINE
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-left font-tech">
@@ -388,7 +386,7 @@ export default function TaskPage() {
         </div>
         {stats.totalMembers > 0 && (
           <p className="font-tech text-[11px] tracking-widest text-zinc-300 px-5 py-4">
-            {stats.totalMembers} MEMBERS ON THE WAITLIST · {stats.totalPoints} POINTS EARNED IN TOTAL
+            {stats.totalMembers} MEMBERS · {stats.totalPoints} PTS TOTAL
           </p>
         )}
       </PanelCard>

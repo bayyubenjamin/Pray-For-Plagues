@@ -308,7 +308,7 @@ export default function UpgradePage() {
       {/* Upgrade one stat by one level. The tier never changes — the rarity score climbs inside it. */}
       <PanelCard title="UPGRADE" icon={FlaskConical} className="mb-3">
         <p className="font-tech text-[13px] tracking-wide text-zinc-300 leading-relaxed mb-3">
-          PICK A STAT — ONE LEVEL UP (+5, CAPPED AT 100). THE TIER NEVER CHANGES; THE RARITY SCORE CLIMBS INSIDE IT.
+          PICK A STAT — +5 PER LEVEL, CAPPED AT 100. TIER NEVER CHANGES.
         </p>
 
         <div className="grid grid-cols-3 gap-2 mb-3">
@@ -365,21 +365,21 @@ export default function UpgradePage() {
             <StatCompare label="POTENCY" from={baseStats.potency} to={afterStats.potency} />
           </div>
           <p className="mt-2 font-tech text-[11px] tracking-widest text-zinc-300 text-center">
-            PREVIEW ONLY — REAL UPGRADED STATS COME FROM THE CONTRACT.
+            PREVIEW ONLY — REAL STATS COME FROM THE CONTRACT.
           </p>
         </div>
 
-        <div className="mt-4 border border-green/20 divide-y divide-green/10">
+        <div className="mt-4 divide-y divide-green/10 border-y border-green/10">
           <div className="flex items-baseline justify-between gap-3 px-4 py-3">
             <span className="font-tech text-[11px] tracking-widest text-white">COST — $PLAGUES</span>
             <span className="font-tech text-xs tracking-widest text-zinc-300">
-              {STAT_UPGRADE_COST.plaguesCost !== null ? STAT_UPGRADE_COST.plaguesCost.toLocaleString() : "TBA — SET BY THE LAB CONTRACT"}
+              {STAT_UPGRADE_COST.plaguesCost !== null ? STAT_UPGRADE_COST.plaguesCost.toLocaleString() : "TBA"}
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-3 px-4 py-3">
             <span className="font-tech text-[11px] tracking-widest text-white">COST — POINTS</span>
             <span className="font-tech text-xs tracking-widest text-zinc-300">
-              {STAT_UPGRADE_COST.pointsCost !== null ? STAT_UPGRADE_COST.pointsCost.toLocaleString() : "TBA — SET BY THE LAB CONTRACT"}
+              {STAT_UPGRADE_COST.pointsCost !== null ? STAT_UPGRADE_COST.pointsCost.toLocaleString() : "TBA"}
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-3 px-4 py-3">
@@ -446,7 +446,7 @@ export default function UpgradePage() {
       {/* Extract — the $PLAGUES side of the loop. */}
       <PanelCard title="EXTRACT" icon={Coins}>
         <p className="font-tech text-[11px] tracking-widest text-zinc-300 mb-3">
-          CLAIM $PLAGUES FROM THE SELECTED VIAL. EXTRACT FEEDS UPGRADES — THAT IS HOW THE ECOSYSTEM RUNS.
+          CLAIM $PLAGUES FROM THE SELECTED VIAL. IT FEEDS UPGRADES.
         </p>
         <div className="border border-green/20 p-4">
           <p className="font-tech text-[11px] tracking-widest text-zinc-300">YOUR $PLAGUES</p>
@@ -471,9 +471,9 @@ export default function UpgradePage() {
       </PanelCard>
 
       <p className="mt-6 font-tech text-[11px] tracking-widest text-zinc-300 text-center">
-        INVENTORY SHOWS WHAT YOU OWN · THE LAB IS WHERE YOU USE IT ·{" "}
+        YOUR VIALS LIVE IN{" "}
         <Link href="/inventory" className="text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
-          OPEN INVENTORY
+          INVENTORY
         </Link>
       </p>
     </div>
