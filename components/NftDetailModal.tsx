@@ -6,6 +6,9 @@ import Image from "next/image";
 import { AntidoteNFT } from "@/lib/types";
 import { OPENSEA_MINT, RARITY_SPECS } from "@/lib/protocol";
 import { cn } from "@/lib/utils";
+import type { LucideIcon } from "lucide-react";
+import { Droplet, Shield, Zap } from "lucide-react";
+import { PfpIconInline } from "@/components/PfpIcon";
 
 const RARITY_COLORS = {
   COMMON: "text-zinc-300 border-zinc-400/40",
@@ -15,11 +18,14 @@ const RARITY_COLORS = {
   MYTHIC: "text-red-400 border-red-400/40",
 };
 
-function StatBar({ label, value }: { label: string; value: number }) {
+function StatBar({ label, value, icon }: { label: string; value: number; icon?: LucideIcon }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-300">{label}</p>
+        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-300 flex items-center gap-1.5">
+          {icon && <PfpIconInline icon={icon} size={13} className="text-green" />}
+          {label}
+        </p>
         <p className="font-tech text-sm text-green">{value.toFixed(1)}</p>
       </div>
       <div className="mt-1 h-1 bg-green/10">
@@ -114,9 +120,9 @@ export default function NftDetailModal({
             </div>
 
             <div className="flex flex-col gap-3">
-              <StatBar label="PURITY" value={nft.purity} />
-              <StatBar label="STABILITY" value={nft.stability} />
-              <StatBar label="POTENCY" value={nft.potency} />
+              <StatBar label="PURITY" value={nft.purity} icon={Droplet} />
+              <StatBar label="STABILITY" value={nft.stability} icon={Shield} />
+              <StatBar label="POTENCY" value={nft.potency} icon={Zap} />
             </div>
 
             <div>

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import LabGateModal from "@/components/LabGateModal";
+import { FlaskConical } from "lucide-react";
+import { PfpIconInline } from "@/components/PfpIcon";
 import { loadPlayer } from "@/lib/points";
 
 export default function EnterLabButton({
@@ -36,7 +38,8 @@ export default function EnterLabButton({
 
   return (
     <>
-      <button type="button" onClick={() => { check(); setOpen(true); }} className={className}>
+      <button type="button" onClick={() => { check(); setOpen(true); }} className={`inline-flex items-center justify-center gap-2 ${className}`}>
+        <PfpIconInline icon={FlaskConical} size={18} />
         {label}
       </button>
       <LabGateModal open={open} onClose={() => { setOpen(false); check(); }} joined={joined} xHandle={xHandle} />

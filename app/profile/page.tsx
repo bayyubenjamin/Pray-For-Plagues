@@ -6,6 +6,8 @@ import SectionTitle from "@/components/SectionTitle";
 import ConnectWallet from "@/components/ConnectWallet";
 import PanelCard from "@/components/PanelCard";
 import MintClassCard from "@/components/MintClassCard";
+import { PfpIconInline } from "@/components/PfpIcon";
+import { AtSign, Biohazard, CalendarDays, Crown, Link2, Mail, User, Wallet } from "lucide-react";
 import { formatAddress } from "@/lib/utils";
 import { completeTask, loadPlayer } from "@/lib/points";
 import { getXSession, setXSession } from "@/lib/x-session";
@@ -106,7 +108,7 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <PanelCard title="LAB ID">
+      <PanelCard title="LAB ID" icon={Biohazard}>
         <div className="flex items-start justify-between gap-3">
           <p className="font-bangers text-3xl text-green text-aura leading-none">
             {handle ? `@${handle}` : "NO HANDLE"}
@@ -115,15 +117,15 @@ export default function ProfilePage() {
         </div>
         <div className="mt-4 flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tech text-[11px] tracking-widest text-zinc-300">MEMBER SINCE</span>
+            <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={CalendarDays} size={13} className="text-green" />MEMBER SINCE</span>
             <span className="font-tech text-[11px] tracking-widest text-white">{joinedAt ? fmtDate(joinedAt) : "—"}</span>
           </div>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tech text-[11px] tracking-widest text-zinc-300">RANK</span>
+            <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={Crown} size={13} className="text-green" />RANK</span>
             <span className="font-tech text-[11px] tracking-widest text-white">{rank !== null ? `#${rank}` : "—"}</span>
           </div>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tech text-[11px] tracking-widest text-zinc-300">CHAIN</span>
+            <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={Link2} size={13} className="text-green" />CHAIN</span>
             <span className="font-tech text-[11px] tracking-widest text-white">ROBINHOOD · 4663</span>
           </div>
         </div>
@@ -131,11 +133,11 @@ export default function ProfilePage() {
 
       <MintClassCard rank={rank} joined={joined} />
 
-      <PanelCard title="ACCOUNT">
+      <PanelCard title="ACCOUNT" icon={User}>
         <div className="flex flex-col gap-4">
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-300">X ACCOUNT</span>
+              <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={AtSign} size={13} className="text-green" />X ACCOUNT</span>
               <StatusBadge ok={Boolean(handle)} label={handle ? "CONNECTED" : "NOT CONNECTED"} />
             </div>
             <p className="mt-1 font-tech text-sm text-green tracking-widest">
@@ -154,7 +156,7 @@ export default function ProfilePage() {
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-300">EMAIL</span>
+              <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={Mail} size={13} className="text-green" />EMAIL</span>
               <StatusBadge ok={Boolean(profile?.email)} label={profile?.email ? "ON FILE" : "NOT SET"} />
             </div>
             <p className="mt-1 font-tech text-sm text-green tracking-widest break-all">
@@ -164,7 +166,7 @@ export default function ProfilePage() {
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-300">PROFILE WALLET</span>
+              <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={Wallet} size={13} className="text-green" />PROFILE WALLET</span>
               <StatusBadge ok={Boolean(official)} label={official ? "SET" : "NOT SET"} />
             </div>
             <p className="mt-1 font-tech text-sm text-green tracking-widest">{official ? formatAddress(official) : "—"}</p>
@@ -172,7 +174,7 @@ export default function ProfilePage() {
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-300">CONNECTED WALLET</span>
+              <span className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5"><PfpIconInline icon={Wallet} size={13} className="text-green" />CONNECTED WALLET</span>
               <StatusBadge ok={Boolean(match)} label={match ? "MATCH" : connected ? "MISMATCH" : "NOT CONNECTED"} />
             </div>
             <p className={`mt-1 font-tech text-sm tracking-widest ${match ? "text-green" : "text-white"}`}>

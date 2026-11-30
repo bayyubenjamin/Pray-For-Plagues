@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAccount, useConnect, useDisconnect, useChainId, useSwitchChain } from "wagmi";
 import { formatAddress } from "@/lib/utils";
+import { QrCode, Wallet } from "lucide-react";
+import { PfpIconInline } from "@/components/PfpIcon";
 import { robinhoodChain, walletConnectEnabled } from "@/lib/config";
 import { completeTask, loadPlayer } from "@/lib/points";
 import { loadWaitlist } from "@/lib/waitlist-local";
@@ -244,7 +246,8 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
 
   return (
     <div className="relative flex flex-col items-end gap-1 max-w-[240px]">
-      <button onClick={handleConnect} disabled={isPending} className="px-4 py-2 border border-green text-green bg-black hover:bg-darkGreen font-tech uppercase text-xs sm:text-sm tracking-wider box-aura disabled:opacity-50">
+      <button onClick={handleConnect} disabled={isPending} className="px-4 py-2 border border-green text-green bg-black hover:bg-darkGreen font-tech uppercase text-xs sm:text-sm tracking-wider box-aura disabled:opacity-50 inline-flex items-center gap-2">
+        <PfpIconInline icon={Wallet} size={16} />
         {isPending ? "CONNECTING..." : "CONNECT WALLET"}
       </button>
       {walletConnectEnabled && (
@@ -252,8 +255,9 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           type="button"
           onClick={handleWalletConnect}
           disabled={isPending}
-          className="font-tech text-[11px] tracking-widest text-zinc-300 hover:text-green disabled:opacity-50"
+          className="font-tech text-[11px] tracking-widest text-zinc-300 hover:text-green disabled:opacity-50 inline-flex items-center gap-1.5"
         >
+          <PfpIconInline icon={QrCode} size={13} />
           OR SCAN QR — WALLETCONNECT
         </button>
       )}

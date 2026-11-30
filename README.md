@@ -198,6 +198,23 @@ argument order MUST match the deployed Lab contract, or the calls revert.
 - Background music (`public/audio/music.mp3`, 2.9 MB) is `preload="none"`
   and only downloads when the user presses play.
 
+## Icons
+
+- One icon language site-wide: outline icons on a 24x24 grid, 1.5px
+  stroke, green — the same language as the bottom-nav SVGs.
+  `components/PfpIcon.tsx` is the only place that styles them: `PfpIcon`
+  (a bordered, glowing chip for section/step/phase marks) and
+  `PfpIconInline` (bare icon inside text rows and buttons).
+- Icons come from `lucide-react` (already a dependency, tree-shaken — only
+  imported icons ship). Curated per spot for the plague/lab theme:
+  Biohazard, FlaskConical, Syringe, Dna, Droplet, Shield, Zap, Coins,
+  Trophy, Crown, Users, Share2, Link2, Wallet, Mail, AtSign, CalendarDays,
+  History, Package, Lock, Clock, Eye, Heart, Repeat2, MessageCircle,
+  ArrowUpCircle, QrCode. `PanelCard` takes an optional `icon` prop.
+- Do not add emoji icons or a second icon library. If a spot needs an
+  icon that lucide does not have, draw one inline SVG in the same
+  24x24 / 1.5px style instead of importing another set.
+
 ## Repository map
 
 ```

@@ -4,9 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useAccount, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
+import type { LucideIcon } from "lucide-react";
+import { ArrowUpCircle, Coins, Droplet, Eye, FlaskConical, Shield, Zap } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
 import PanelCard from "@/components/PanelCard";
 import VialPreview from "@/components/VialPreview";
+import { PfpIconInline } from "@/components/PfpIcon";
 import { OPENSEA_MINT, RARITY_SPECS } from "@/lib/protocol";
 import { STRAIN_PREVIEW } from "@/lib/mockData";
 import { useOwnedVials } from "@/lib/useOwnedVials";
@@ -32,11 +35,20 @@ import { getXSession } from "@/lib/x-session";
 import { loadPlayer } from "@/lib/points";
 import type { Rarity } from "@/lib/types";
 
-function StatBar({ label, value }: { label: string; value: number }) {
+const STAT_ICONS: Record<UpgradeStatId, LucideIcon> = {
+  purity: Droplet,
+  stability: Shield,
+  potency: Zap,
+};
+
+function StatBar({ label, value, icon }: { label: string; value: number; icon?: LucideIcon }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-300">{label}</p>
+        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-300 flex items-center gap-1.5">
+          {icon && <PfpIconInline icon={icon} size={13} className="text-green" />}
+          {label}
+        </p>
         <p className="font-tech text-sm text-green">{value.toFixed(1)}</p>
       </div>
       <div className="mt-1 h-1 bg-green/10">
@@ -284,9 +296,9 @@ export default function UpgradePage() {
 
         {preview && (
           <div className="flex flex-col gap-3 mt-4">
-            <StatBar label="PURITY" value={preview.purity} />
-            <StatBar label="STABILITY" value={preview.stability} />
-            <StatBar label="POTENCY" value={preview.potency} />
+            <StatBar label="PURITY" value={preview.purity} icon={Droplet} />
+            <StatBar label="STABILITY" value={preview.stability} icon={Shield} />
+            <StatBar label="POTENCY" value={preview.potency} icon={Zap} />
           </div>
         )}
 
@@ -294,7 +306,7 @@ export default function UpgradePage() {
       </div>
 
       {/* Upgrade one stat by one level. The tier never changes — the rarity score climbs inside it. */}
-      <PanelCard title="UPGRADE" className="mb-3">
+      <PanelCard title="UPGRADE" icon={FlaskConical} className="mb-3">
         <p className="font-tech text-[13px] tracking-wide text-zinc-300 leading-relaxed mb-3">
           PICK A STAT — ONE LEVEL UP (+5, CAPPED AT 100). THE TIER NEVER CHANGES; THE RARITY SCORE CLIMBS INSIDE IT.
         </p>
@@ -314,7 +326,10 @@ export default function UpgradePage() {
                 }`}
                 aria-label={`Upgrade ${s.label}`}
               >
-                <p className="font-tech text-[11px] tracking-widest text-zinc-300">{s.label}</p>
+                <p className="font-tech text-[11px] tracking-widest text-zinc-300 flex items-center gap-1.5">
+                  <PfpIconInline icon={STAT_ICONS[s.id]} size={13} className="text-green" />
+                  {s.label}
+                </p>
                 <p className="mt-1 font-bangers text-2xl text-green leading-none">{value.toFixed(1)}</p>
                 <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">
                   {gain > 0 ? `LV 0 → LV 1 · +${gain.toFixed(1)}` : "MAXED — 100"}
@@ -382,7 +397,10 @@ export default function UpgradePage() {
           onClick={doUpgrade}
           className="mt-4 w-full py-4 font-tech tracking-[0.2em] uppercase bg-green text-black hover:bg-green-bright disabled:bg-green/30 disabled:text-black/60 disabled:cursor-not-allowed"
         >
-          {upgradeDisabledReason || `UPGRADE ${selectedStatDef.label} +1 LEVEL`}
+          <span className="inline-flex items-center justify-center gap-2">
+            <PfpIconInline icon={ArrowUpCircle} size={16} />
+            {upgradeDisabledReason || `UPGRADE ${selectedStatDef.label} +1 LEVEL`}
+          </span>
         </button>
         {points === null && (
           <p className="mt-2 font-tech text-[11px] tracking-widest text-zinc-300 text-center">
@@ -395,7 +413,7 @@ export default function UpgradePage() {
       </PanelCard>
 
       {/* Choose a vial — small strip, right below Upgrade. */}
-      <PanelCard title="CHOOSE A VIAL" compact className="mb-3">
+      <PanelCard title="CHOOSE A VIAL" icon={Eye} compact className="mb-3">
         <p className="font-tech text-[11px] tracking-widest text-zinc-300 mb-3">TAP A VIAL — IT APPEARS AT THE TOP WITH ITS RARITY.</p>
         <div className="grid grid-cols-5 gap-2">
           {RARITY_SPECS.map((s) => {
@@ -426,7 +444,7 @@ export default function UpgradePage() {
       </PanelCard>
 
       {/* Extract — the $PLAGUES side of the loop. */}
-      <PanelCard title="EXTRACT">
+      <PanelCard title="EXTRACT" icon={Coins}>
         <p className="font-tech text-[11px] tracking-widest text-zinc-300 mb-3">
           CLAIM $PLAGUES FROM THE SELECTED VIAL. EXTRACT FEEDS UPGRADES — THAT IS HOW THE ECOSYSTEM RUNS.
         </p>
@@ -445,7 +463,10 @@ export default function UpgradePage() {
           onClick={doExtract}
           className="mt-4 w-full py-4 font-tech tracking-[0.2em] uppercase bg-green text-black hover:bg-green-bright disabled:bg-green/30 disabled:text-black/60 disabled:cursor-not-allowed"
         >
-          {extractDisabledReason || "EXTRACT $PLAGUES"}
+          <span className="inline-flex items-center justify-center gap-2">
+            <PfpIconInline icon={Coins} size={16} />
+            {extractDisabledReason || "EXTRACT $PLAGUES"}
+          </span>
         </button>
       </PanelCard>
 

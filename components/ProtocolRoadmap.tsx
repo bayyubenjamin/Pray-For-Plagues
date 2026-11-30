@@ -1,5 +1,17 @@
 import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
+import { Biohazard, Coins, Dna, Lock, Shield, Syringe } from "lucide-react";
 import { PHASES } from "@/lib/protocol";
+import { PfpIcon } from "@/components/PfpIcon";
+
+const PHASE_ICONS: Record<string, LucideIcon> = {
+  CONTAGION: Biohazard,
+  ISOLATION: Shield,
+  OUTBREAK: Syringe,
+  MUTATION: Dna,
+  CURE: Coins,
+  PANDEMIC: Lock,
+};
 
 const STATUS_CLASS = {
   LIVE: "border-green text-green bg-green/10",
@@ -25,7 +37,10 @@ export default function ProtocolRoadmap({
               {phase.status}
             </span>
           </div>
-          <h3 className="font-bangers text-2xl text-green tracking-wide leading-none">{phase.code}</h3>
+          <div className="flex items-center gap-3">
+            <PfpIcon icon={PHASE_ICONS[phase.code] ?? Biohazard} />
+            <h3 className="font-bangers text-2xl text-green tracking-wide leading-none">{phase.code}</h3>
+          </div>
           {!compact && (
             <>
               <p className="font-tech text-xs tracking-widest text-white">{phase.title}</p>

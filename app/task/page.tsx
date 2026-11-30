@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import { Activity, CircleCheck, Clock, Crown, History, Link2, Share2, Trophy, Users } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
 import WaitlistForm from "@/components/WaitlistForm";
 import SocialTasks from "@/components/SocialTasks";
 import PanelCard from "@/components/PanelCard";
+import { PfpIcon } from "@/components/PfpIcon";
 import { completeTask, loadPlayer, type PlayerState } from "@/lib/points";
 import { saveRef } from "@/lib/referral";
 import { syncWaitlistFromServer } from "@/lib/sync-waitlist";
@@ -52,6 +56,7 @@ function eventLabel(e: HistoryEvent): string {
 
 function Step({
   num,
+  icon,
   title,
   desc,
   locked,
@@ -59,6 +64,7 @@ function Step({
   children,
 }: {
   num: string;
+  icon: LucideIcon;
   title: string;
   desc: string;
   locked?: boolean;
@@ -67,7 +73,8 @@ function Step({
 }) {
   return (
     <PanelCard className={locked ? "opacity-70" : ""}>
-      <div className="flex items-baseline gap-3 mb-1">
+      <div className="flex items-center gap-3 mb-1">
+        <PfpIcon icon={icon} />
         <span className="font-bangers text-2xl text-green leading-none shrink-0">{num}</span>
         <h3 className="font-bangers text-2xl text-white tracking-wide leading-none">{title}</h3>
         {locked && (
@@ -207,21 +214,21 @@ export default function TaskPage() {
       )}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <PanelCard title="POINTS" compact>
+        <PanelCard title="POINTS" icon={Activity} compact>
           <p className="font-bangers text-2xl sm:text-3xl text-green text-aura leading-none">{stats.points}</p>
           <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">TASKS + REFERRALS</p>
         </PanelCard>
-        <PanelCard title="RANK" compact>
+        <PanelCard title="RANK" icon={Crown} compact>
           <p className="font-bangers text-2xl sm:text-3xl text-green text-aura leading-none">{stats.rank ?? "\u2014"}</p>
           <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">WAITLIST POSITION</p>
         </PanelCard>
-        <PanelCard title="TASK" compact>
+        <PanelCard title="TASK" icon={CircleCheck} compact>
           <p className="font-bangers text-2xl sm:text-3xl text-green text-aura leading-none">
             {stats.taskDone}/{stats.taskMax}
           </p>
           <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">COMPLETED</p>
         </PanelCard>
-        <PanelCard title="WINDOW" compact>
+        <PanelCard title="WINDOW" icon={Clock} compact>
           <p className="font-bangers text-lg sm:text-xl text-green text-aura leading-none">{cls.label}</p>
           <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">MINT WINDOW</p>
         </PanelCard>
@@ -242,7 +249,7 @@ export default function TaskPage() {
         <p className="mt-2 font-tech text-[11px] tracking-widest text-green">NEXT TIER — {nextTier}</p>
       </div>
 
-      <PanelCard title="POINTS HISTORY" compact>
+      <PanelCard title="POINTS HISTORY" icon={History} compact>
         {history.length === 0 && earlierPoints === 0 ? (
           <p className="font-tech text-[11px] tracking-widest text-zinc-300">NO POINTS YET — JOIN THE WAITLIST TO START EARNING</p>
         ) : (
@@ -270,6 +277,7 @@ export default function TaskPage() {
 
       <Step
         num="01"
+        icon={Link2}
         title="CONNECT X"
         desc="LINK YOUR X ACCOUNT. EVERYTHING ELSE UNLOCKS FROM HERE."
       >
@@ -291,6 +299,7 @@ export default function TaskPage() {
 
       <Step
         num="02"
+        icon={Users}
         title="SOCIAL TASKS"
         desc="FOLLOW, LIKE, REPOST, COMMENT. EACH ONE OPENS X AND CHECKS AFTER 10 SECONDS."
         locked={!handle}
@@ -301,6 +310,7 @@ export default function TaskPage() {
 
       <Step
         num="03"
+        icon={FlaskConical}
         title="JOIN WAITLIST"
         desc="PASTE YOUR WALLET AND EMAIL. LOCKED AFTER YOU JOIN — NO CHANGES."
         locked={!handle}
@@ -311,6 +321,7 @@ export default function TaskPage() {
 
       <Step
         num="04"
+        icon={Share2}
         title="REFER + CLIMB"
         desc="SHARE YOUR LINK. EACH VALID REFERRAL IS +200 POINTS — PAID WHEN THE INVITEE FINISHES 4 SOCIAL TASKS."
         locked={!joined}
@@ -348,7 +359,7 @@ export default function TaskPage() {
         )}
       </Step>
 
-      <PanelCard title="LEADERBOARD" id="board" className="overflow-hidden p-0 sm:p-0">
+      <PanelCard title="LEADERBOARD" icon={Trophy} id="board" className="overflow-hidden p-0 sm:p-0">
         <p className="font-tech text-[11px] tracking-widest text-zinc-300 px-5 pt-5 mb-3">
           TOP 10{stats.totalMembers > 0 ? ` OF ${stats.totalMembers}` : ""} · OPENSEA WINDOWS · 1–50 PATIENT ZERO · 51–250 QUARANTINE
         </p>
