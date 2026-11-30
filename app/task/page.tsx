@@ -71,14 +71,14 @@ function Step({
         <span className="font-bangers text-2xl text-green leading-none shrink-0">{num}</span>
         <h3 className="font-bangers text-2xl text-white tracking-wide leading-none">{title}</h3>
         {locked && (
-          <span className="ml-auto shrink-0 px-2 py-0.5 border border-green/30 font-tech text-[10px] tracking-widest text-zinc-400">
+          <span className="ml-auto shrink-0 px-2 py-0.5 border border-green/30 font-tech text-[11px] tracking-widest text-zinc-300">
             LOCKED
           </span>
         )}
       </div>
-      <p className="font-tech text-[11px] tracking-widest text-zinc-400 leading-relaxed mb-5 ml-9">{desc}</p>
+      <p className="font-tech text-[13px] tracking-wide text-zinc-300 leading-relaxed mb-5 ml-9">{desc}</p>
       {locked && lockedNote && (
-        <p className="font-tech text-[10px] tracking-widest text-zinc-400 mb-4 ml-9">{lockedNote}</p>
+        <p className="font-tech text-[11px] tracking-widest text-zinc-300 mb-4 ml-9">{lockedNote}</p>
       )}
       <div className="ml-0 sm:ml-9">{children}</div>
     </PanelCard>
@@ -196,10 +196,10 @@ export default function TaskPage() {
 
       {sessionExpired && (
         <div className="card-panel p-4 border border-amber-400/40">
-          <p className="font-tech text-[11px] tracking-widest text-amber-300">SESSION EXPIRED — RECONNECT X TO KEEP EARNING POINTS</p>
+          <p className="font-tech text-xs tracking-widest text-amber-300">SESSION EXPIRED — RECONNECT X TO KEEP EARNING POINTS</p>
           <a
             href="/api/x/start"
-            className="inline-block mt-3 px-4 py-2 border border-green text-green font-tech text-[10px] tracking-widest hover:bg-darkGreen"
+            className="inline-block mt-3 px-4 py-2 border border-green text-green font-tech text-[11px] tracking-widest hover:bg-darkGreen"
           >
             RECONNECT X
           </a>
@@ -209,61 +209,61 @@ export default function TaskPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <PanelCard title="POINTS" compact>
           <p className="font-bangers text-2xl sm:text-3xl text-green text-aura leading-none">{stats.points}</p>
-          <p className="mt-1 font-tech text-[9px] tracking-widest text-zinc-500">TASKS + REFERRALS</p>
+          <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">TASKS + REFERRALS</p>
         </PanelCard>
         <PanelCard title="RANK" compact>
           <p className="font-bangers text-2xl sm:text-3xl text-green text-aura leading-none">{stats.rank ?? "\u2014"}</p>
-          <p className="mt-1 font-tech text-[9px] tracking-widest text-zinc-500">WAITLIST POSITION</p>
+          <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">WAITLIST POSITION</p>
         </PanelCard>
         <PanelCard title="TASK" compact>
           <p className="font-bangers text-2xl sm:text-3xl text-green text-aura leading-none">
             {stats.taskDone}/{stats.taskMax}
           </p>
-          <p className="mt-1 font-tech text-[9px] tracking-widest text-zinc-500">COMPLETED</p>
+          <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">COMPLETED</p>
         </PanelCard>
         <PanelCard title="WINDOW" compact>
           <p className="font-bangers text-lg sm:text-xl text-green text-aura leading-none">{cls.label}</p>
-          <p className="mt-1 font-tech text-[9px] tracking-widest text-zinc-500">MINT WINDOW</p>
+          <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-300">MINT WINDOW</p>
         </PanelCard>
       </div>
 
       <div className="card-panel p-4 sm:p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="font-tech text-[10px] tracking-[0.25em] text-white/55">YOUR PROGRESS</p>
-          <p className="font-tech text-[10px] tracking-widest text-green">{progress}%</p>
+          <p className="font-tech text-[11px] tracking-[0.25em] text-white/70">YOUR PROGRESS</p>
+          <p className="font-tech text-[11px] tracking-widest text-green">{progress}%</p>
         </div>
         <div className="mt-3 h-1.5 progress-bar-bg">
           <div className="h-full progress-bar-fill transition-all duration-500" style={{ width: `${progress}%` }} />
         </div>
-        <p className="mt-3 font-tech text-[10px] tracking-widest text-zinc-400">
+        <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-300">
           {stats.taskDone} OF {stats.taskMax} TASKS DONE
           {joined ? " — YOU ARE ON THE WAITLIST" : " — FINISH THE STEPS BELOW TO JOIN"}
         </p>
-        <p className="mt-2 font-tech text-[10px] tracking-widest text-green">NEXT TIER — {nextTier}</p>
+        <p className="mt-2 font-tech text-[11px] tracking-widest text-green">NEXT TIER — {nextTier}</p>
       </div>
 
       <PanelCard title="POINTS HISTORY" compact>
         {history.length === 0 && earlierPoints === 0 ? (
-          <p className="font-tech text-[10px] tracking-widest text-zinc-400">NO POINTS YET — JOIN THE WAITLIST TO START EARNING</p>
+          <p className="font-tech text-[11px] tracking-widest text-zinc-300">NO POINTS YET — JOIN THE WAITLIST TO START EARNING</p>
         ) : (
           <div className="flex flex-col">
             {earlierPoints > 0 && (
               <div className="flex items-baseline justify-between gap-3 py-2 border-b border-green/10">
                 <span className="font-tech text-[11px] tracking-widest text-white">EARLIER ACTIVITY</span>
-                <span className="font-tech text-[10px] tracking-widest text-zinc-400">BEFORE LEDGER</span>
+                <span className="font-tech text-[11px] tracking-widest text-zinc-300">BEFORE LEDGER</span>
                 <span className="font-tech text-xs tracking-widest text-green shrink-0">+{earlierPoints} PTS</span>
               </div>
             )}
             {history.map((e, i) => (
               <div key={`${e.event}-${e.created_at || i}`} className="flex items-baseline justify-between gap-3 py-2 border-b border-green/10 last:border-b-0">
                 <span className="font-tech text-[11px] tracking-widest text-white">{eventLabel(e)}</span>
-                <span className="font-tech text-[10px] tracking-widest text-zinc-400">{fmtDate(e.created_at)}</span>
+                <span className="font-tech text-[11px] tracking-widest text-zinc-300">{fmtDate(e.created_at)}</span>
                 <span className="font-tech text-xs tracking-widest text-green shrink-0">+{e.points} PTS</span>
               </div>
             ))}
           </div>
         )}
-        <p className="mt-3 font-tech text-[10px] tracking-widest text-zinc-400">
+        <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-300">
           TOTAL — {stats.points} PTS · EVERY POINT IS RECORDED SERVER-SIDE
         </p>
       </PanelCard>
@@ -276,15 +276,15 @@ export default function TaskPage() {
         {handle ? (
           <div className="flex flex-col gap-2">
             <p className="font-tech text-green text-sm tracking-widest">CONNECTED @{handle}</p>
-            {xMsg && <p className="font-tech text-[10px] text-green tracking-widest">{xMsg}</p>}
-            <p className="font-tech text-[10px] tracking-widest text-zinc-400">STEPS 02 AND 03 ARE OPEN.</p>
+            {xMsg && <p className="font-tech text-[11px] text-green tracking-widest">{xMsg}</p>}
+            <p className="font-tech text-[11px] tracking-widest text-zinc-300">STEPS 02 AND 03 ARE OPEN.</p>
           </div>
         ) : (
           <div className="flex flex-col gap-3">
             <a href="/api/x/start" className="inline-block px-6 py-3 border border-green text-green font-tech text-xs tracking-widest text-center hover:bg-darkGreen box-aura">
               CONNECT X
             </a>
-            <p className="font-tech text-[10px] tracking-widest text-zinc-400">ONE X = ONE WALLET = ONE EMAIL.</p>
+            <p className="font-tech text-[11px] tracking-widest text-zinc-300">ONE X = ONE WALLET = ONE EMAIL.</p>
           </div>
         )}
       </Step>
@@ -316,22 +316,22 @@ export default function TaskPage() {
         locked={!joined}
         lockedNote="JOIN THE WAITLIST IN STEP 03 TO GET YOUR LINK."
       >
-        <p className="font-tech text-[10px] leading-relaxed tracking-widest text-zinc-400 mb-4">
+        <p className="font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300 mb-4">
           VALID — INVITEE FINISHED 4 SOCIAL TASKS, +200 PAID · PENDING — INVITEE HAS NOT FINISHED 4 TASKS YET
         </p>
         <div className="grid grid-cols-2 gap-2 mb-4">
           <div className="border border-green/20 p-3">
-            <p className="font-tech text-[10px] text-zinc-400 tracking-widest">VALID</p>
+            <p className="font-tech text-[11px] text-zinc-300 tracking-widest">VALID</p>
             <p className="font-bangers text-2xl text-green text-aura leading-none mt-1">{stats.refValid}</p>
           </div>
           <div className="border border-green/20 p-3">
-            <p className="font-tech text-[10px] text-zinc-400 tracking-widest">PENDING</p>
+            <p className="font-tech text-[11px] text-zinc-300 tracking-widest">PENDING</p>
             <p className="font-bangers text-2xl text-green text-aura leading-none mt-1">{stats.refPending}</p>
           </div>
         </div>
         {handle ? (
           <div className="flex flex-col gap-2">
-            <button type="button" onClick={() => { navigator.clipboard.writeText(refLink); setCopied(true); }} className="w-full text-left px-4 py-3 border border-green/30 text-green font-tech text-[10px] tracking-widest break-all hover:bg-darkGreen">
+            <button type="button" onClick={() => { navigator.clipboard.writeText(refLink); setCopied(true); }} className="w-full text-left px-4 py-3 border border-green/30 text-green font-tech text-[11px] tracking-widest break-all hover:bg-darkGreen">
               {copied ? "COPIED" : refLink}
             </button>
             <a
@@ -344,18 +344,18 @@ export default function TaskPage() {
             </a>
           </div>
         ) : (
-          <p className="font-tech text-[10px] text-green tracking-widest">CONNECT X TO GET REF LINK.</p>
+          <p className="font-tech text-[11px] text-green tracking-widest">CONNECT X TO GET REF LINK.</p>
         )}
       </Step>
 
       <PanelCard title="LEADERBOARD" id="board" className="overflow-hidden p-0 sm:p-0">
-        <p className="font-tech text-[10px] tracking-widest text-zinc-400 px-5 pt-5 mb-3">
+        <p className="font-tech text-[11px] tracking-widest text-zinc-300 px-5 pt-5 mb-3">
           TOP 10{stats.totalMembers > 0 ? ` OF ${stats.totalMembers}` : ""} · OPENSEA WINDOWS · 1–50 PATIENT ZERO · 51–250 QUARANTINE
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-left font-tech">
             <thead>
-              <tr className="border-y border-green/20 text-zinc-400 text-[10px] tracking-widest">
+              <tr className="border-y border-green/20 text-zinc-300 text-[11px] tracking-widest">
                 <th className="px-5 py-3">RANK</th>
                 <th className="px-5 py-3">X</th>
                 <th className="px-5 py-3">POINTS</th>
@@ -363,7 +363,7 @@ export default function TaskPage() {
             </thead>
             <tbody>
               {rows.length === 0 && (
-                <tr><td colSpan={3} className="px-5 py-6 text-zinc-400 text-[10px] tracking-widest">NO RANKS YET — BE THE FIRST TO JOIN THE WAITLIST</td></tr>
+                <tr><td colSpan={3} className="px-5 py-6 text-zinc-300 text-[11px] tracking-widest">NO RANKS YET — BE THE FIRST TO JOIN THE WAITLIST</td></tr>
               )}
               {rows.map((row) => (
                 <tr key={`${row.rank}-${row.xHandle}`} className="border-b border-green/10 hover:bg-green/5 transition-colors">
@@ -376,7 +376,7 @@ export default function TaskPage() {
           </table>
         </div>
         {stats.totalMembers > 0 && (
-          <p className="font-tech text-[10px] tracking-widest text-zinc-400 px-5 py-4">
+          <p className="font-tech text-[11px] tracking-widest text-zinc-300 px-5 py-4">
             {stats.totalMembers} MEMBERS ON THE WAITLIST · {stats.totalPoints} POINTS EARNED IN TOTAL
           </p>
         )}

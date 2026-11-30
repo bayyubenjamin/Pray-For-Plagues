@@ -77,15 +77,15 @@ export default function InventoryPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-6">
                 <div>
-                  <p className="font-tech text-[10px] tracking-widest text-zinc-300">SUPPLY</p>
+                  <p className="font-tech text-[11px] tracking-widest text-zinc-300">SUPPLY</p>
                   <p className="font-bangers text-2xl text-green leading-none mt-1">{SUPPLY.toLocaleString()}</p>
                 </div>
                 <div>
-                  <p className="font-tech text-[10px] tracking-widest text-zinc-300">IN THIS WALLET</p>
+                  <p className="font-tech text-[11px] tracking-widest text-zinc-300">IN THIS WALLET</p>
                   <p className="font-bangers text-2xl text-green leading-none mt-1">{ownedCount}</p>
                 </div>
                 <div>
-                  <p className="font-tech text-[10px] tracking-widest text-zinc-300">STATUS</p>
+                  <p className="font-tech text-[11px] tracking-widest text-zinc-300">STATUS</p>
                   <p className="font-tech text-sm text-green tracking-widest mt-2">{statusText}</p>
                 </div>
               </div>
@@ -123,13 +123,13 @@ export default function InventoryPage() {
                   />
                 </div>
                 <div className="p-2 flex items-center justify-between gap-2">
-                  <span className="font-tech text-[10px] tracking-widest text-green">{spec.rarity}</span>
-                  <span className="font-tech text-[10px] tracking-widest text-zinc-300">{spec.supply.toLocaleString()}</span>
+                  <span className="font-tech text-[11px] tracking-widest text-green">{spec.rarity}</span>
+                  <span className="font-tech text-[11px] tracking-widest text-zinc-300">{spec.supply.toLocaleString()}</span>
                 </div>
               </button>
             ))}
           </div>
-          <p className="mt-3 font-tech text-[10px] tracking-widest text-zinc-400">TAP A VIAL FOR FULL DETAILS</p>
+          <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-300">TAP A VIAL FOR FULL DETAILS</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-3">

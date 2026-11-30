@@ -18,7 +18,7 @@ export default function ProtocolRoadmap({
         <article key={phase.code} className="card-panel card-lift p-4 sm:p-5 flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <p className="font-tech text-xs tracking-widest text-zinc-400">PHASE {phase.id}</p>
-            <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 border font-tech text-[10px] tracking-widest ${STATUS_CLASS[phase.status]}`}>
+            <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 border font-tech text-[11px] tracking-widest ${STATUS_CLASS[phase.status]}`}>
               {phase.status === "LIVE" && (
                 <span aria-hidden="true" className="animate-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-green-bright" />
               )}

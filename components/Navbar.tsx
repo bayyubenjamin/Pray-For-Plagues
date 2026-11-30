@@ -57,7 +57,7 @@ export default function Navbar() {
         <ConnectWallet compact />
       </header>
 
-      <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#050705]/90 backdrop-blur-md border-t border-green/30 px-2 py-2 flex items-stretch justify-around font-tech text-[10px] tracking-wider">
+      <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#050705]/90 backdrop-blur-md border-t border-green/30 px-2 py-2 flex items-stretch justify-around font-tech text-[11px] tracking-wider">
         {([
           { href: "/", label: "HOME", active: isActive("/"), icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
           { href: "/inventory", label: "INVENTORY", active: isActive("/inventory"), icon: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" },

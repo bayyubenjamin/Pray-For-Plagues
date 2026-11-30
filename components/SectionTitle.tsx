@@ -9,7 +9,7 @@ export default function SectionTitle({ title, subtitle }: { title: string, subti
         <span aria-hidden="true" className="h-px flex-1 bg-green/25" />
       </div>
       {subtitle && (
-        <p className="mt-3 font-tech text-white/60 text-xs md:text-sm tracking-[0.2em] uppercase">
+        <p className="mt-3 font-tech text-white/75 text-xs md:text-sm tracking-[0.2em] uppercase">
           {subtitle}
         </p>
       )}

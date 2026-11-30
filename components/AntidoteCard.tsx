@@ -62,7 +62,7 @@ export default function AntidoteCard({
           <p className="font-tech text-green text-xs tracking-widest">#{nft.id}</p>
           <p className="font-tech text-white text-sm">LV {nft.level}</p>
         </div>
-        <span className={cn("text-[10px] px-2 py-0.5 border uppercase font-tech tracking-wider", RARITY_COLORS[nft.rarity])}>
+        <span className={cn("text-[11px] px-2 py-0.5 border uppercase font-tech tracking-wider", RARITY_COLORS[nft.rarity])}>
           {nft.rarity}
         </span>
       </div>

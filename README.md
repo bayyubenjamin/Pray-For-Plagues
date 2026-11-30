@@ -177,6 +177,27 @@ gated on the contracts existing:
 The ABI in `lib/lab-contracts.ts` is a prepared draft: function names and
 argument order MUST match the deployed Lab contract, or the calls revert.
 
+## Performance & readability
+
+- Background videos: two `<video>` elements (desktop / mobile) with the
+  same responsive classes, but NO `autoPlay` attribute — the effect in
+  `components/BackgroundEffects.tsx` plays only the visible one via
+  `matchMedia('(min-width: 768px)')`. `autoPlay` would make the browser
+  fetch both videos on every page (~584 KB wasted on mobile). The visible
+  behaviour is identical: the right video plays on mount, on visibility
+  change, and on breakpoint flip.
+- Lab layer overlays served to the browser (`public/images/vials/layers/`)
+  are 640x960, not 1280x1920 — the preview canvas draws at 320x480, so the
+  smaller files are visually identical (verified: 0.37 mean abs diff).
+  The source set in `assets/nft/layers/` stays 1280x1920 for the NFT
+  pipeline.
+- Text scale: labels 11px, reading text (paragraphs, descriptions, hints)
+  13px with looser tracking (`tracking-wide`) and `text-zinc-300`; micro
+  captions 10px. The green lab look (Bangers + Share Tech Mono) is
+  unchanged — only sizes, tracking, and contrast moved.
+- Background music (`public/audio/music.mp3`, 2.9 MB) is `preload="none"`
+  and only downloads when the user presses play.
+
 ## Repository map
 
 ```
