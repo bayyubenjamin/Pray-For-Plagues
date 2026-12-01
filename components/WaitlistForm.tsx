@@ -102,7 +102,7 @@ export default function WaitlistForm({
   };
 
   if (checking) {
-    return <p className="font-tech text-[11px] text-zinc-300 tracking-widest">CHECKING WAITLIST...</p>;
+    return <p className="font-tech text-[11px] text-zinc-200 tracking-widest">CHECKING WAITLIST...</p>;
   }
 
   if (joined) {
@@ -126,11 +126,11 @@ export default function WaitlistForm({
   return (
     <div className="w-full flex flex-col gap-4">
       {hideSocialTasks ? (
-        <p className="font-tech text-[11px] text-zinc-300 tracking-widest leading-relaxed">
+        <p className="font-tech text-[11px] text-zinc-200 tracking-widest leading-relaxed">
           ONE X = ONE WALLET = ONE EMAIL — LOCKED AFTER JOIN.
         </p>
       ) : (
-        <ol className="font-tech text-[11px] text-zinc-300 tracking-widest leading-relaxed space-y-1">
+        <ol className="font-tech text-[11px] text-zinc-200 tracking-widest leading-relaxed space-y-1">
           <li>1. CONNECT X</li>
           <li>2. SOCIAL TASKS — 10S THEN CHECK</li>
           <li>3. PASTE WALLET + EMAIL</li>

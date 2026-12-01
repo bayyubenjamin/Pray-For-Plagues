@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { RARITY_SPECS } from "@/lib/protocol";
 
 const RARITY_COLORS = {
-  COMMON: "text-zinc-400 border-gray/30",
+  COMMON: "text-zinc-300 border-gray/30",
   RARE: "text-blue-400 border-blue-400/30",
   EPIC: "text-purple-500 border-purple-500/30",
   LEGENDARY: "text-yellow-500 border-yellow-500/30",
@@ -68,7 +68,7 @@ export default function AntidoteCard({
       </div>
 
       {briefing && caption && (
-        <p className="font-tech text-xs leading-relaxed text-zinc-300">{caption}</p>
+        <p className="font-tech text-xs leading-relaxed text-zinc-200">{caption}</p>
       )}
 
       <span className="mt-auto block w-full py-2.5 border border-green/30 text-green font-tech uppercase text-xs tracking-[0.2em] text-center group-hover:bg-darkGreen transition-colors">

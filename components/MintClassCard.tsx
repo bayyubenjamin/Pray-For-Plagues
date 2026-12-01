@@ -23,7 +23,7 @@ export default function MintClassCard({
         )}
       </div>
       <p className="mt-2 font-tech text-[11px] tracking-widest text-white">{cls.window}</p>
-      <p className="mt-3 font-tech text-[11px] leading-relaxed text-white/70">{cls.hint}</p>
+      <p className="mt-3 font-tech text-[11px] leading-relaxed text-white/85">{cls.hint}</p>
       {typeof points === "number" && (
         <p className="mt-3 font-tech text-[11px] tracking-widest text-green">
           WAITLIST POINTS <span className="font-bold">{points}</span>

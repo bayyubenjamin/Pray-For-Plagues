@@ -16,7 +16,7 @@ const PHASE_ICONS: Record<string, LucideIcon> = {
 const STATUS_CLASS = {
   LIVE: "border-green text-green bg-green/10",
   NEXT: "border-yellow-500/60 text-yellow-500",
-  LOCKED: "border-green/20 text-zinc-400",
+  LOCKED: "border-green/20 text-zinc-300",
 };
 
 export default function ProtocolRoadmap({
@@ -29,7 +29,7 @@ export default function ProtocolRoadmap({
       {PHASES.map((phase) => (
         <article key={phase.code} className="card-panel card-lift p-4 sm:p-5 flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-tech text-xs tracking-widest text-zinc-400">PHASE {phase.id}</p>
+            <p className="font-tech text-xs tracking-widest text-zinc-300">PHASE {phase.id}</p>
             <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 border font-tech text-[11px] tracking-widest ${STATUS_CLASS[phase.status]}`}>
               {phase.status === "LIVE" && (
                 <span aria-hidden="true" className="animate-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-green-bright" />
@@ -44,7 +44,7 @@ export default function ProtocolRoadmap({
           {!compact && (
             <>
               <p className="font-tech text-xs tracking-widest text-white">{phase.title}</p>
-              <p className="font-tech text-xs leading-relaxed text-white/70">{phase.blurb}</p>
+              <p className="font-tech text-xs leading-relaxed text-white/85">{phase.blurb}</p>
             </>
           )}
           {phase.status === "LIVE" && (
