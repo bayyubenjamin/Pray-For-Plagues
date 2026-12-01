@@ -1,5 +1,5 @@
 import { createConfig, http } from "wagmi";
-import { injected, walletConnect } from "wagmi/connectors";
+import { injected } from "wagmi/connectors";
 import { defineChain } from "viem";
 
 export const robinhoodChain = defineChain({
@@ -25,12 +25,10 @@ export const walletConnectEnabled = walletConnectProjectId.length > 0;
 
 export const wagmiConfig = createConfig({
   chains: [robinhoodChain],
-  connectors: [
-    injected({ shimDisconnect: true }),
-    ...(walletConnectEnabled
-      ? [walletConnect({ projectId: walletConnectProjectId })]
-      : []),
-  ],
+  // Only the injected connector is created up front. WalletConnect is
+  // loaded on demand by lib/walletconnect.ts when the user taps the QR
+  // button — its ~700 KB of chunks stay out of the first load.
+  connectors: [injected({ shimDisconnect: true })],
   transports: {
     [robinhoodChain.id]: http("https://rpc.mainnet.chain.robinhood.com"),
   },

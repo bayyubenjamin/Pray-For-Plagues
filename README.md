@@ -192,11 +192,25 @@ argument order MUST match the deployed Lab contract, or the calls revert.
   The source set in `assets/nft/layers/` stays 1280x1920 for the NFT
   pipeline.
 - Text scale: labels 11px, reading text (paragraphs, descriptions, hints)
-  13px with looser tracking (`tracking-wide`) and `text-zinc-300`; micro
+  13px with looser tracking (`tracking-wide`) and `text-zinc-200`; micro
   captions 10px. The green lab look (Bangers + Share Tech Mono) is
   unchanged — only sizes, tracking, and contrast moved.
+- Text contrast floor: body and label text is `text-zinc-200`, dimmer
+  text is `text-zinc-300`, decoration only is `text-zinc-400`.
+  `text-zinc-500` and `text-white/70` must not be used for text the user
+  has to read. Panel titles and section subtitles are `text-white/85`.
+  Hierarchy comes from size, weight, and green/white vs grey — never
+  from making the grey dimmer.
 - Background music (`public/audio/music.mp3`, 2.9 MB) is `preload="none"`
   and only downloads when the user presses play.
+- WalletConnect is lazy: `lib/config.ts` creates only the injected
+  connector up front. `lib/walletconnect.ts` dynamically imports
+  `wagmi/connectors` when the user taps the QR button, so the
+  WalletConnect provider chunks (~700 KB raw) stay out of the first
+  load. The connector is created with the same options the eager config
+  used (projectId only) — pairing behaviour is unchanged, but the QR
+  path must be re-tested on a real phone after any change here, because
+  the sandbox cannot reach the WalletConnect relay.
 
 ## Icons
 
@@ -214,6 +228,16 @@ argument order MUST match the deployed Lab contract, or the calls revert.
 - Do not add emoji icons or a second icon library. If a spot needs an
   icon that lucide does not have, draw one inline SVG in the same
   24x24 / 1.5px style instead of importing another set.
+
+## Copy
+
+- Short, dense, one idea per line. Say it once — never repeat the same
+  fact in a description, a hint, and a button on the same screen.
+- Numbers that already appear in a stat card are not repeated in the
+  text below it. A "TBA" cost is just "TBA" — the sealed state is
+  already explained by the button.
+- Avoid nested boxes: one panel, one border. A table inside a panel
+  uses divider lines only, no second outer border.
 
 ## Repository map
 

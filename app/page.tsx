@@ -20,7 +20,7 @@ export default function Home() {
           <p className="font-tech text-xs sm:text-sm md:text-base tracking-[0.2em] sm:tracking-[0.3em] uppercase max-w-2xl px-4 sm:px-6 py-2 card-panel border border-green/30 box-aura">
             THE PLAGUE HAS ARRIVED ON <span className="text-green font-bold">ROBINHOOD</span> CHAIN.
           </p>
-          <p className="font-tech text-xs sm:text-sm tracking-[0.2em] text-zinc-300 uppercase">
+          <p className="font-tech text-xs sm:text-sm tracking-[0.2em] text-zinc-200 uppercase">
             Mint on OpenSea. Use the vial here.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-4 w-full sm:w-auto px-6 sm:px-0">
@@ -53,7 +53,7 @@ export default function Home() {
         <ScrollReveal>
           <SectionTitle title="ANTIDOTE UTILITY" subtitle="WHAT A HELD VIAL DOES" />
         </ScrollReveal>
-        <p className="text-center font-tech text-xs tracking-[0.25em] text-zinc-300 uppercase">
+        <p className="text-center font-tech text-xs tracking-[0.25em] text-zinc-200 uppercase">
           Strain preview — illustrative stats only · Real stats come after mint
         </p>
         <NftPreviewGrid />

@@ -11,7 +11,7 @@ import { Droplet, Shield, Zap } from "lucide-react";
 import { PfpIconInline } from "@/components/PfpIcon";
 
 const RARITY_COLORS = {
-  COMMON: "text-zinc-300 border-zinc-400/40",
+  COMMON: "text-zinc-200 border-zinc-400/40",
   RARE: "text-blue-400 border-blue-400/40",
   EPIC: "text-purple-400 border-purple-400/40",
   LEGENDARY: "text-yellow-400 border-yellow-400/40",
@@ -22,7 +22,7 @@ function StatBar({ label, value, icon }: { label: string; value: number; icon?: 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-300 flex items-center gap-1.5">
+        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-200 flex items-center gap-1.5">
           {icon && <PfpIconInline icon={icon} size={13} className="text-green" />}
           {label}
         </p>
@@ -73,8 +73,8 @@ export default function NftDetailModal({
       <button type="button" className="absolute inset-0 bg-black/85" onClick={onClose} aria-label="Close" />
       <div className="animate-modal relative w-full max-w-2xl border border-green/40 bg-black panel-border max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-green/15 bg-black px-5 sm:px-6 py-3">
-          <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-300">STRAIN #{nft.id}</p>
-          <button type="button" onClick={onClose} className="font-tech text-xs tracking-widest text-zinc-400 hover:text-green">
+          <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-200">STRAIN #{nft.id}</p>
+          <button type="button" onClick={onClose} className="font-tech text-xs tracking-widest text-zinc-300 hover:text-green">
             CLOSE
           </button>
         </div>
@@ -100,21 +100,21 @@ export default function NftDetailModal({
                   LV {nft.level}
                 </span>
               </div>
-              {spec?.line && <p className="mt-2 font-tech text-sm leading-relaxed text-zinc-300">{spec.line}</p>}
+              {spec?.line && <p className="mt-2 font-tech text-sm leading-relaxed text-zinc-200">{spec.line}</p>}
               {spec?.perk && <p className="mt-1 font-tech text-xs tracking-widest text-green">{spec.perk}</p>}
             </div>
 
             <div className="grid grid-cols-3 gap-3 border-y border-green/15 py-4">
               <div>
-                <p className="font-tech text-[11px] tracking-widest text-zinc-300">SUPPLY</p>
+                <p className="font-tech text-[11px] tracking-widest text-zinc-200">SUPPLY</p>
                 <p className="mt-1 font-bangers text-2xl text-green leading-none">{spec?.supply.toLocaleString()}</p>
               </div>
               <div>
-                <p className="font-tech text-[11px] tracking-widest text-zinc-300">TOKEN RANGE</p>
+                <p className="font-tech text-[11px] tracking-widest text-zinc-200">TOKEN RANGE</p>
                 <p className="mt-1 font-tech text-sm text-white">{spec?.range}</p>
               </div>
               <div>
-                <p className="font-tech text-[11px] tracking-widest text-zinc-300">DOSE</p>
+                <p className="font-tech text-[11px] tracking-widest text-zinc-200">DOSE</p>
                 <p className="mt-1 font-tech text-sm text-white">{spec?.dose}</p>
               </div>
             </div>
@@ -126,11 +126,11 @@ export default function NftDetailModal({
             </div>
 
             <div>
-              <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-300 mb-2">TRAITS</p>
+              <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-200 mb-2">TRAITS</p>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
                 {traits.map(([label, value]) => (
                   <div key={label} className="flex items-baseline justify-between gap-2 border-b border-green/10 pb-1">
-                    <dt className="font-tech text-[11px] tracking-widest text-zinc-300">{label}</dt>
+                    <dt className="font-tech text-[11px] tracking-widest text-zinc-200">{label}</dt>
                     <dd className="font-tech text-xs text-white text-right">{value}</dd>
                   </div>
                 ))}
@@ -138,13 +138,13 @@ export default function NftDetailModal({
             </div>
 
             <div>
-              <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-300">PLANNED DISTRIBUTION — 2,000 VIALS</p>
-              <p className="mt-1 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300">
-                MULTIPLIERS AND LAB RULES WILL BE PUBLISHED WITH THE CONTRACTS — NOT BEFORE.
+              <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-200">PLANNED DISTRIBUTION — 2,000 VIALS</p>
+              <p className="mt-1 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
+                LAB RULES COME WITH THE CONTRACTS.
               </p>
               <table className="mt-3 w-full text-left font-tech">
                 <thead>
-                  <tr className="border-y border-green/20 text-zinc-300 text-[11px] tracking-widest">
+                  <tr className="border-y border-green/20 text-zinc-200 text-[11px] tracking-widest">
                     <th className="py-2 pr-2">TIER</th>
                     <th className="py-2 pr-2">COUNT</th>
                     <th className="py-2">NOTE</th>
@@ -160,14 +160,14 @@ export default function NftDetailModal({
                         {s.rarity}
                       </td>
                       <td className="py-2 pr-2 text-xs text-white">{s.supply.toLocaleString()}</td>
-                      <td className="py-2 text-xs leading-relaxed text-zinc-300">{s.line}</td>
+                      <td className="py-2 text-xs leading-relaxed text-zinc-200">{s.line}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <p className="font-tech text-[13px] leading-relaxed tracking-wide text-zinc-300">
+            <p className="font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
               STRAIN PREVIEW — ILLUSTRATIVE STATS ONLY. REAL STATS COME AFTER MINT.
             </p>
             <a

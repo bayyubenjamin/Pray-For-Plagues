@@ -69,7 +69,7 @@ export default function Navbar() {
             key={item.href}
             href={item.href}
             className={`flex-1 flex flex-col items-center gap-1 py-1 border-t-2 transition-colors ${
-              item.active ? "text-green font-bold border-green" : "text-zinc-500 hover:text-green border-transparent"
+              item.active ? "text-green font-bold border-green" : "text-zinc-300 hover:text-green border-transparent"
             }`}
           >
             <svg
