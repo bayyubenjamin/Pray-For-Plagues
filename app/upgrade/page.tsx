@@ -45,11 +45,11 @@ function StatBar({ label, value, icon }: { label: string; value: number; icon?: 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-mono text-[11px] tracking-[0.2em] text-ink flex items-center gap-1.5">
+        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-200 flex items-center gap-1.5">
           {icon && <PfpIconInline icon={icon} size={13} className="text-green" />}
           {label}
         </p>
-        <p className="font-sans text-sm text-green">{value.toFixed(1)}</p>
+        <p className="font-tech text-sm text-green">{value.toFixed(1)}</p>
       </div>
       <div className="mt-1 h-1 bg-green/10">
         <div className="h-full bg-green" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
@@ -62,9 +62,9 @@ function StatCompare({ label, from, to }: { label: string; from: number; to: num
   const delta = to - from;
   return (
     <div className="flex items-baseline justify-between gap-2 py-1.5 border-b border-green/10 last:border-b-0">
-      <span className="font-mono text-[11px] tracking-widest text-ink">{label}</span>
-      <span className="font-mono text-xs tracking-widest text-white">
-        {from.toFixed(1)} <span className="text-faint">→</span>{" "}
+      <span className="font-tech text-[11px] tracking-widest text-zinc-200">{label}</span>
+      <span className="font-tech text-xs tracking-widest text-white">
+        {from.toFixed(1)} <span className="text-zinc-400">→</span>{" "}
         <span className="text-green">
           {to.toFixed(1)} {delta > 0 ? `(+${delta.toFixed(1)})` : ""}
         </span>
@@ -202,9 +202,9 @@ export default function UpgradePage() {
 
       {(hash || error) && (
         <div className="card-panel p-4 mb-4">
-          <p className="font-mono text-[11px] tracking-widest text-ink">TRANSACTION</p>
+          <p className="font-tech text-[11px] tracking-widest text-zinc-200">TRANSACTION</p>
           {hash && (
-            <p className="mt-2 font-mono text-[11px] tracking-widest text-green">
+            <p className="mt-2 font-tech text-[11px] tracking-widest text-green">
               {isSuccess ? `CONFIRMED — ${lastAction || "DONE"}` : isConfirming ? "CONFIRMING…" : "SENT — WAITING FOR CONFIRMATION"}
             </p>
           )}
@@ -213,13 +213,13 @@ export default function UpgradePage() {
               href={blockscoutTxUrl(hash)}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 block font-mono text-[11px] tracking-widest text-green underline underline-offset-4 decoration-green/40 break-all"
+              className="mt-2 block font-tech text-[11px] tracking-widest text-green underline underline-offset-4 decoration-green/40 break-all"
             >
               {hash.slice(0, 10)}…{hash.slice(-8)} — VIEW ON BLOCKSCOUT
             </a>
           )}
           {error && (
-            <p className="mt-2 font-mono text-xs tracking-widest text-red-500">
+            <p className="mt-2 font-tech text-xs tracking-widest text-red-500">
               FAILED — {error.message.split("\n")[0].slice(0, 120)}
             </p>
           )}
@@ -234,14 +234,14 @@ export default function UpgradePage() {
           </div>
           <div className="flex-1 min-w-0 flex flex-col gap-2">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display text-3xl sm:text-4xl text-green tracking-wide leading-none">{spec.rarity}</h3>
-              <span className="shrink-0 text-[11px] px-2 py-0.5 border border-green/40 font-mono tracking-wider text-green">
+              <h3 className="font-bangers text-3xl sm:text-4xl text-green tracking-wide leading-none">{spec.rarity}</h3>
+              <span className="shrink-0 text-[11px] px-2 py-0.5 border border-green/40 font-tech tracking-wider text-green">
                 {spec.supply.toLocaleString()}
               </span>
             </div>
-            <p className="font-sans text-xs sm:text-sm leading-relaxed text-ink">{spec.line}</p>
-            <p className="font-mono text-[11px] tracking-widest text-green">{spec.perk}</p>
-            <p className={`font-mono text-[11px] tracking-widest ${held.length > 0 ? "text-green" : "text-ink"}`}>
+            <p className="font-tech text-xs sm:text-sm leading-relaxed text-zinc-200">{spec.line}</p>
+            <p className="font-tech text-[11px] tracking-widest text-green">{spec.perk}</p>
+            <p className={`font-tech text-[11px] tracking-widest ${held.length > 0 ? "text-green" : "text-zinc-200"}`}>
               {ownership}
               {held.length > 0 ? ` — ${held.length} VIAL${held.length > 1 ? "S" : ""}` : ""}
             </p>
@@ -252,8 +252,8 @@ export default function UpgradePage() {
                     key={id}
                     type="button"
                     onClick={() => setSelectedToken(id)}
-                    className={`px-3 py-1.5 border font-mono text-[11px] tracking-widest ${
-                      tokenId === id ? "bg-green text-toxic-ink border-green" : "border-green/30 text-green hover:bg-darkGreen"
+                    className={`px-3 py-1.5 border font-tech text-[11px] tracking-widest ${
+                      tokenId === id ? "bg-green text-black border-green" : "border-green/30 text-green hover:bg-darkGreen"
                     }`}
                   >
                     TOKEN #{id}
@@ -262,7 +262,7 @@ export default function UpgradePage() {
               </div>
             )}
             {owned.status === "not-minted" && (
-              <p className="font-mono text-[11px] tracking-widest text-ink">
+              <p className="font-tech text-[11px] tracking-widest text-zinc-200">
                 OWNERSHIP IS CHECKED ON-CHAIN AS SOON AS THE CONTRACT EXISTS
               </p>
             )}
@@ -271,7 +271,7 @@ export default function UpgradePage() {
                 href={OPENSEA_MINT}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block self-start mt-1 px-4 py-2 border border-green text-green font-mono text-[11px] tracking-widest hover:bg-darkGreen"
+                className="inline-block self-start mt-1 px-4 py-2 border border-green text-green font-tech text-[11px] tracking-widest hover:bg-darkGreen"
               >
                 MINT ON OPENSEA
               </a>
@@ -281,16 +281,16 @@ export default function UpgradePage() {
 
         <div className="grid grid-cols-3 gap-3 border-y border-green/15 py-3 mt-4">
           <div>
-            <p className="font-mono text-[11px] tracking-widest text-ink">SUPPLY</p>
-            <p className="mt-1 font-display text-2xl text-green leading-none">{spec.supply.toLocaleString()}</p>
+            <p className="font-tech text-[11px] tracking-widest text-zinc-200">SUPPLY</p>
+            <p className="mt-1 font-bangers text-2xl text-green leading-none">{spec.supply.toLocaleString()}</p>
           </div>
           <div>
-            <p className="font-mono text-[11px] tracking-widest text-ink">TOKEN RANGE</p>
-            <p className="mt-1 font-sans text-sm text-white">{spec.range}</p>
+            <p className="font-tech text-[11px] tracking-widest text-zinc-200">TOKEN RANGE</p>
+            <p className="mt-1 font-tech text-sm text-white">{spec.range}</p>
           </div>
           <div>
-            <p className="font-mono text-[11px] tracking-widest text-ink">DOSE</p>
-            <p className="mt-1 font-sans text-sm text-white">{spec.dose}</p>
+            <p className="font-tech text-[11px] tracking-widest text-zinc-200">DOSE</p>
+            <p className="mt-1 font-tech text-sm text-white">{spec.dose}</p>
           </div>
         </div>
 
@@ -302,12 +302,12 @@ export default function UpgradePage() {
           </div>
         )}
 
-        <p className="mt-3 font-mono text-[11px] tracking-widest text-ink">STRAIN PREVIEW — ILLUSTRATIVE STATS ONLY. REAL STATS COME AFTER MINT.</p>
+        <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-200">STRAIN PREVIEW — ILLUSTRATIVE STATS ONLY. REAL STATS COME AFTER MINT.</p>
       </div>
 
       {/* Upgrade one stat by one level. The tier never changes — the rarity score climbs inside it. */}
       <PanelCard title="UPGRADE" icon={FlaskConical} className="mb-3">
-        <p className="font-sans text-[13px] tracking-wide text-ink leading-relaxed mb-3">
+        <p className="font-tech text-[13px] tracking-wide text-zinc-200 leading-relaxed mb-3">
           PICK A STAT — +5 PER LEVEL, CAPPED AT 100. TIER NEVER CHANGES.
         </p>
 
@@ -326,36 +326,36 @@ export default function UpgradePage() {
                 }`}
                 aria-label={`Upgrade ${s.label}`}
               >
-                <p className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5">
+                <p className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5">
                   <PfpIconInline icon={STAT_ICONS[s.id]} size={13} className="text-green" />
                   {s.label}
                 </p>
-                <p className="mt-1 font-display text-2xl text-green leading-none">{value.toFixed(1)}</p>
-                <p className="mt-1 font-mono text-[11px] tracking-widest text-ink">
+                <p className="mt-1 font-bangers text-2xl text-green leading-none">{value.toFixed(1)}</p>
+                <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-200">
                   {gain > 0 ? `LV 0 → LV 1 · +${gain.toFixed(1)}` : "MAXED — 100"}
                 </p>
               </button>
             );
           })}
         </div>
-        <p className="font-sans text-[13px] tracking-wide text-ink leading-relaxed">{selectedStatDef.blurb}</p>
+        <p className="font-tech text-[13px] tracking-wide text-zinc-200 leading-relaxed">{selectedStatDef.blurb}</p>
 
         {/* Upgrade preview: the layered image, now vs after, rendered live. */}
         <div className="mt-4 border border-green/20 p-4">
-          <p className="font-mono text-[11px] tracking-widest text-ink mb-3">UPGRADE PREVIEW — WHAT IT BECOMES</p>
+          <p className="font-tech text-[11px] tracking-widest text-zinc-200 mb-3">UPGRADE PREVIEW — WHAT IT BECOMES</p>
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <div className="text-center">
               <div className="relative w-16 sm:w-20 aspect-[2/3] mx-auto overflow-hidden border border-green/20 bg-black">
                 <VialPreview rarity={selected} stats={baseStats} className="h-full w-full object-cover" label={`${spec.rarity} vial now`} />
               </div>
-              <p className="mt-1.5 font-mono text-[10px] tracking-widest text-muted">{spec.rarity} — NOW</p>
+              <p className="mt-1.5 font-tech text-[10px] tracking-widest text-zinc-300">{spec.rarity} — NOW</p>
             </div>
-            <span className="font-display text-3xl text-green leading-none">→</span>
+            <span className="font-bangers text-3xl text-green leading-none">→</span>
             <div className="text-center">
               <div className="relative w-16 sm:w-20 aspect-[2/3] mx-auto overflow-hidden border border-green bg-black">
                 <VialPreview rarity={selected} stats={afterStats} className="h-full w-full object-cover" label={`${spec.rarity} vial after upgrade`} />
               </div>
-              <p className="mt-1.5 font-mono text-[10px] tracking-widest text-green">{spec.rarity} — AFTER UPGRADE</p>
+              <p className="mt-1.5 font-tech text-[10px] tracking-widest text-green">{spec.rarity} — AFTER UPGRADE</p>
             </div>
           </div>
           <div className="mt-3">
@@ -364,27 +364,27 @@ export default function UpgradePage() {
             <StatCompare label="STABILITY" from={baseStats.stability} to={afterStats.stability} />
             <StatCompare label="POTENCY" from={baseStats.potency} to={afterStats.potency} />
           </div>
-          <p className="mt-2 font-mono text-[11px] tracking-widest text-ink text-center">
+          <p className="mt-2 font-tech text-[11px] tracking-widest text-zinc-200 text-center">
             PREVIEW ONLY — REAL STATS COME FROM THE CONTRACT.
           </p>
         </div>
 
         <div className="mt-4 divide-y divide-green/10 border-y border-green/10">
           <div className="flex items-baseline justify-between gap-3 px-4 py-3">
-            <span className="font-mono text-[11px] tracking-widest text-white">COST — $PLAGUES</span>
-            <span className="font-mono text-xs tracking-widest text-ink">
+            <span className="font-tech text-[11px] tracking-widest text-white">COST — $PLAGUES</span>
+            <span className="font-tech text-xs tracking-widest text-zinc-200">
               {STAT_UPGRADE_COST.plaguesCost !== null ? STAT_UPGRADE_COST.plaguesCost.toLocaleString() : "TBA"}
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-3 px-4 py-3">
-            <span className="font-mono text-[11px] tracking-widest text-white">COST — POINTS</span>
-            <span className="font-mono text-xs tracking-widest text-ink">
+            <span className="font-tech text-[11px] tracking-widest text-white">COST — POINTS</span>
+            <span className="font-tech text-xs tracking-widest text-zinc-200">
               {STAT_UPGRADE_COST.pointsCost !== null ? STAT_UPGRADE_COST.pointsCost.toLocaleString() : "TBA"}
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-3 px-4 py-3">
-            <span className="font-mono text-[11px] tracking-widest text-white">YOUR BALANCE</span>
-            <span className="font-mono text-[11px] tracking-widest text-green">
+            <span className="font-tech text-[11px] tracking-widest text-white">YOUR BALANCE</span>
+            <span className="font-tech text-[11px] tracking-widest text-green">
               {plaguesShown !== null ? `${plaguesShown.toLocaleString(undefined, { maximumFractionDigits: 2 })} $PLAGUES` : "— $PLAGUES"}
               {" · "}
               {points !== null ? `${points} PTS` : "— PTS"}
@@ -395,7 +395,7 @@ export default function UpgradePage() {
           type="button"
           disabled={Boolean(upgradeDisabledReason)}
           onClick={doUpgrade}
-          className="mt-4 w-full py-4 font-mono tracking-[0.2em] uppercase bg-green text-toxic-ink hover:bg-green-bright disabled:bg-toxic-disabled disabled:text-toxic-disabled-text disabled:cursor-not-allowed"
+          className="mt-4 w-full py-4 font-tech tracking-[0.2em] uppercase bg-green text-black hover:bg-green-bright disabled:bg-green/30 disabled:text-black/60 disabled:cursor-not-allowed"
         >
           <span className="inline-flex items-center justify-center gap-2">
             <PfpIconInline icon={ArrowUpCircle} size={16} />
@@ -403,7 +403,7 @@ export default function UpgradePage() {
           </span>
         </button>
         {points === null && (
-          <p className="mt-2 font-mono text-[11px] tracking-widest text-ink text-center">
+          <p className="mt-2 font-tech text-[11px] tracking-widest text-zinc-200 text-center">
             <Link href="/task" className="text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
               EARN POINTS ON TASK
             </Link>{" "}
@@ -414,7 +414,7 @@ export default function UpgradePage() {
 
       {/* Choose a vial — small strip, right below Upgrade. */}
       <PanelCard title="CHOOSE A VIAL" icon={Eye} compact className="mb-3">
-        <p className="font-mono text-[11px] tracking-widest text-ink mb-3">TAP A VIAL — IT APPEARS AT THE TOP WITH ITS RARITY.</p>
+        <p className="font-tech text-[11px] tracking-widest text-zinc-200 mb-3">TAP A VIAL — IT APPEARS AT THE TOP WITH ITS RARITY.</p>
         <div className="grid grid-cols-5 gap-2">
           {RARITY_SPECS.map((s) => {
             const n = ownedByRarity[s.rarity]?.length ?? 0;
@@ -433,8 +433,8 @@ export default function UpgradePage() {
                 <div className="relative aspect-[2/3]">
                   <Image src={s.image} alt={`${s.rarity} antidote vial`} fill sizes="15vw" className="object-cover" />
                 </div>
-                <p className="px-1 pt-1 font-mono text-[9px] sm:text-[11px] tracking-widest text-green text-center truncate">{s.rarity}</p>
-                <p className={`px-1 pb-1.5 font-mono text-[9px] tracking-widest text-center truncate ${n > 0 ? "text-green" : "text-muted"}`}>
+                <p className="px-1 pt-1 font-tech text-[9px] sm:text-[11px] tracking-widest text-green text-center truncate">{s.rarity}</p>
+                <p className={`px-1 pb-1.5 font-tech text-[9px] tracking-widest text-center truncate ${n > 0 ? "text-green" : "text-zinc-300"}`}>
                   {badge}
                 </p>
               </button>
@@ -445,15 +445,15 @@ export default function UpgradePage() {
 
       {/* Extract — the $PLAGUES side of the loop. */}
       <PanelCard title="EXTRACT" icon={Coins}>
-        <p className="font-mono text-[11px] tracking-widest text-ink mb-3">
+        <p className="font-tech text-[11px] tracking-widest text-zinc-200 mb-3">
           CLAIM $PLAGUES FROM THE SELECTED VIAL. IT FEEDS UPGRADES.
         </p>
         <div className="border border-green/20 p-4">
-          <p className="font-mono text-[11px] tracking-widest text-ink">YOUR $PLAGUES</p>
-          <p className="font-display text-3xl text-green text-aura leading-none mt-1">
+          <p className="font-tech text-[11px] tracking-widest text-zinc-200">YOUR $PLAGUES</p>
+          <p className="font-bangers text-3xl text-green text-aura leading-none mt-1">
             {plaguesShown !== null ? plaguesShown.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—"}
           </p>
-          <p className="mt-1 font-mono text-[11px] tracking-widest text-ink">
+          <p className="mt-1 font-tech text-[11px] tracking-widest text-zinc-200">
             {isPlaguesConfigured() ? "READ ON-CHAIN" : "TOKEN NOT DEPLOYED"}
           </p>
         </div>
@@ -461,7 +461,7 @@ export default function UpgradePage() {
           type="button"
           disabled={Boolean(extractDisabledReason)}
           onClick={doExtract}
-          className="mt-4 w-full py-4 font-mono tracking-[0.2em] uppercase bg-green text-toxic-ink hover:bg-green-bright disabled:bg-toxic-disabled disabled:text-toxic-disabled-text disabled:cursor-not-allowed"
+          className="mt-4 w-full py-4 font-tech tracking-[0.2em] uppercase bg-green text-black hover:bg-green-bright disabled:bg-green/30 disabled:text-black/60 disabled:cursor-not-allowed"
         >
           <span className="inline-flex items-center justify-center gap-2">
             <PfpIconInline icon={Coins} size={16} />
@@ -470,7 +470,7 @@ export default function UpgradePage() {
         </button>
       </PanelCard>
 
-      <p className="mt-6 font-mono text-[11px] tracking-widest text-ink text-center">
+      <p className="mt-6 font-tech text-[11px] tracking-widest text-zinc-200 text-center">
         YOUR VIALS LIVE IN{" "}
         <Link href="/inventory" className="text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
           INVENTORY

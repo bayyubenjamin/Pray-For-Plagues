@@ -25,16 +25,16 @@ export default function Navbar() {
               width={40}
               height={40}
               priority
-              className="rounded-full border-2 border-green shadow-[0_0_15px_rgba(92,232,72,0.6)]"
+              className="rounded-full border-2 border-green shadow-[0_0_15px_rgba(74,222,128,0.6)]"
             />
           </Link>
 
-          <nav className="flex items-center gap-8 font-mono text-sm tracking-widest">
-            <Link href="/" className={`transition-colors ${isActive('/') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(92,232,72,0.8)]' : 'text-white hover:text-green'}`}>HOME</Link>
-            <Link href="/inventory" className={`transition-colors ${isActive('/inventory') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(92,232,72,0.8)]' : 'text-white hover:text-green'}`}>INVENTORY</Link>
-            <Link href="/upgrade" className={`transition-colors ${isActive('/upgrade') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(92,232,72,0.8)]' : 'text-white hover:text-green'}`}>LAB</Link>
-            <Link href="/task" className={`transition-colors ${isActive('/task') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(92,232,72,0.8)]' : 'text-white hover:text-green'}`}>TASK</Link>
-            <Link href="/profile" className={`transition-colors ${isActive('/profile') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(92,232,72,0.8)]' : 'text-white hover:text-green'}`}>PROFILE</Link>
+          <nav className="flex items-center gap-8 font-tech text-sm tracking-widest">
+            <Link href="/" className={`transition-colors ${isActive('/') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'text-white hover:text-green'}`}>HOME</Link>
+            <Link href="/inventory" className={`transition-colors ${isActive('/inventory') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'text-white hover:text-green'}`}>INVENTORY</Link>
+            <Link href="/upgrade" className={`transition-colors ${isActive('/upgrade') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'text-white hover:text-green'}`}>LAB</Link>
+            <Link href="/task" className={`transition-colors ${isActive('/task') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'text-white hover:text-green'}`}>TASK</Link>
+            <Link href="/profile" className={`transition-colors ${isActive('/profile') ? 'text-green font-bold drop-shadow-[0_0_8px_rgba(74,222,128,0.8)]' : 'text-white hover:text-green'}`}>PROFILE</Link>
           </nav>
 
           <div>
@@ -51,13 +51,13 @@ export default function Navbar() {
             width={34}
             height={34}
             priority
-            className="rounded-full border border-green shadow-[0_0_10px_rgba(92,232,72,0.5)]"
+            className="rounded-full border border-green shadow-[0_0_10px_rgba(74,222,128,0.5)]"
           />
         </Link>
         <ConnectWallet compact />
       </header>
 
-      <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#050705]/90 backdrop-blur-md border-t border-green/30 px-2 py-2 flex items-stretch justify-around font-mono text-[11px] tracking-wider">
+      <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#050705]/90 backdrop-blur-md border-t border-green/30 px-2 py-2 flex items-stretch justify-around font-tech text-[11px] tracking-wider">
         {([
           { href: "/", label: "HOME", active: isActive("/"), icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
           { href: "/inventory", label: "INVENTORY", active: isActive("/inventory"), icon: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" },
@@ -69,11 +69,11 @@ export default function Navbar() {
             key={item.href}
             href={item.href}
             className={`flex-1 flex flex-col items-center gap-1 py-1 border-t-2 transition-colors ${
-              item.active ? "text-green font-bold border-green" : "text-muted hover:text-green border-transparent"
+              item.active ? "text-green font-bold border-green" : "text-zinc-300 hover:text-green border-transparent"
             }`}
           >
             <svg
-              className={`w-[18px] h-[18px] ${item.active ? "drop-shadow-[0_0_6px_rgba(92,232,72,0.7)]" : ""}`}
+              className={`w-[18px] h-[18px] ${item.active ? "drop-shadow-[0_0_6px_rgba(57,255,20,0.7)]" : ""}`}
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
