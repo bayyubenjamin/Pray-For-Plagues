@@ -29,11 +29,11 @@ export const LAYER_URLS = {
 } as const;
 
 export const RARITY_GLOW_COLORS: Record<Rarity, string> = {
-  COMMON: "#22C55E",
-  RARE: "#3B82F6",
-  EPIC: "#A855F7",
-  LEGENDARY: "#EAB308",
-  MYTHIC: "#EF4444",
+  COMMON: "#5ce848",
+  RARE: "#38b6ff",
+  EPIC: "#b45cff",
+  LEGENDARY: "#ffc63a",
+  MYTHIC: "#ff3b30",
 };
 
 /** Murk opacity from a purity value (0..1). Purity 100 → invisible. */

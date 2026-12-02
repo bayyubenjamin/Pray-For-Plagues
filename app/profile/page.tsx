@@ -33,8 +33,8 @@ function fmtDate(iso?: string | null): string {
 function StatusBadge({ ok, label }: { ok: boolean; label: string }) {
   return (
     <span
-      className={`shrink-0 px-2 py-0.5 border font-tech text-[11px] tracking-widest ${
-        ok ? "border-green/40 text-green" : "border-zinc-600 text-zinc-300"
+      className={`shrink-0 px-2 py-0.5 border font-mono text-[11px] tracking-widest ${
+        ok ? "border-green/40 text-green" : "border-zinc-600 text-muted"
       }`}
     >
       {label}
@@ -98,10 +98,10 @@ export default function ProfilePage() {
 
       {sessionExpired && (
         <div className="card-panel p-4 border border-amber-400/40">
-          <p className="font-tech text-xs tracking-widest text-amber-300">SESSION EXPIRED — RECONNECT X TO SEE YOUR PROFILE</p>
+          <p className="font-mono text-xs tracking-widest text-amber-300">SESSION EXPIRED — RECONNECT X TO SEE YOUR PROFILE</p>
           <a
             href="/api/x/start"
-            className="inline-block mt-3 px-4 py-2 border border-green text-green font-tech text-[11px] tracking-widest hover:bg-darkGreen"
+            className="inline-block mt-3 px-4 py-2 border border-green text-green font-mono text-[11px] tracking-widest hover:bg-darkGreen"
           >
             RECONNECT X
           </a>
@@ -110,23 +110,23 @@ export default function ProfilePage() {
 
       <PanelCard title="LAB ID" icon={Biohazard}>
         <div className="flex items-start justify-between gap-3">
-          <p className="font-bangers text-3xl text-green text-aura leading-none">
+          <p className="font-display text-3xl text-green text-aura leading-none">
             {handle ? `@${handle}` : "NO HANDLE"}
           </p>
           <StatusBadge ok={joined} label={joined ? "ON WAITLIST" : "NOT JOINED"} />
         </div>
         <div className="mt-4 flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={CalendarDays} size={13} className="text-green" />MEMBER SINCE</span>
-            <span className="font-tech text-[11px] tracking-widest text-white">{joinedAt ? fmtDate(joinedAt) : "—"}</span>
+            <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={CalendarDays} size={13} className="text-green" />MEMBER SINCE</span>
+            <span className="font-mono text-[11px] tracking-widest text-white">{joinedAt ? fmtDate(joinedAt) : "—"}</span>
           </div>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={Crown} size={13} className="text-green" />RANK</span>
-            <span className="font-tech text-[11px] tracking-widest text-white">{rank !== null ? `#${rank}` : "—"}</span>
+            <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={Crown} size={13} className="text-green" />RANK</span>
+            <span className="font-mono text-[11px] tracking-widest text-white">{rank !== null ? `#${rank}` : "—"}</span>
           </div>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={Link2} size={13} className="text-green" />CHAIN</span>
-            <span className="font-tech text-[11px] tracking-widest text-white">ROBINHOOD · 4663</span>
+            <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={Link2} size={13} className="text-green" />CHAIN</span>
+            <span className="font-mono text-[11px] tracking-widest text-white">ROBINHOOD · 4663</span>
           </div>
         </div>
       </PanelCard>
@@ -137,10 +137,10 @@ export default function ProfilePage() {
         <div className="flex flex-col gap-4">
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={AtSign} size={13} className="text-green" />X ACCOUNT</span>
+              <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={AtSign} size={13} className="text-green" />X ACCOUNT</span>
               <StatusBadge ok={Boolean(handle)} label={handle ? "CONNECTED" : "NOT CONNECTED"} />
             </div>
-            <p className="mt-1 font-tech text-sm text-green tracking-widest">
+            <p className="mt-1 font-mono text-sm text-green tracking-widest">
               {handle ? (
                 <a href={`https://x.com/${handle}`} target="_blank" rel="noreferrer">@{handle}</a>
               ) : (
@@ -148,7 +148,7 @@ export default function ProfilePage() {
               )}
             </p>
             {!handle && (
-              <a href="/api/x/start" className="inline-block mt-3 px-4 py-2 border border-green text-green font-tech text-[11px] tracking-widest hover:bg-darkGreen">
+              <a href="/api/x/start" className="inline-block mt-3 px-4 py-2 border border-green text-green font-mono text-[11px] tracking-widest hover:bg-darkGreen">
                 CONNECT X
               </a>
             )}
@@ -156,33 +156,33 @@ export default function ProfilePage() {
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={Mail} size={13} className="text-green" />EMAIL</span>
+              <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={Mail} size={13} className="text-green" />EMAIL</span>
               <StatusBadge ok={Boolean(profile?.email)} label={profile?.email ? "ON FILE" : "NOT SET"} />
             </div>
-            <p className="mt-1 font-tech text-sm text-green tracking-widest break-all">
+            <p className="mt-1 font-mono text-sm text-green tracking-widest break-all">
               {profile?.email || "JOIN THE WAITLIST ON TASK"}
             </p>
           </div>
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={Wallet} size={13} className="text-green" />PROFILE WALLET</span>
+              <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={Wallet} size={13} className="text-green" />PROFILE WALLET</span>
               <StatusBadge ok={Boolean(official)} label={official ? "SET" : "NOT SET"} />
             </div>
-            <p className="mt-1 font-tech text-sm text-green tracking-widest">{official ? formatAddress(official) : "—"}</p>
+            <p className="mt-1 font-mono text-sm text-green tracking-widest">{official ? formatAddress(official) : "—"}</p>
           </div>
 
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-tech text-[11px] tracking-widest text-zinc-200 flex items-center gap-1.5"><PfpIconInline icon={Wallet} size={13} className="text-green" />CONNECTED WALLET</span>
+              <span className="font-mono text-[11px] tracking-widest text-ink flex items-center gap-1.5"><PfpIconInline icon={Wallet} size={13} className="text-green" />CONNECTED WALLET</span>
               <StatusBadge ok={Boolean(match)} label={match ? "MATCH" : connected ? "MISMATCH" : "NOT CONNECTED"} />
             </div>
-            <p className={`mt-1 font-tech text-sm tracking-widest ${match ? "text-green" : "text-white"}`}>
+            <p className={`mt-1 font-mono text-sm tracking-widest ${match ? "text-green" : "text-white"}`}>
               {connected ? formatAddress(connected) : "NOT CONNECTED"}
             </p>
-            {mismatch && <p className="mt-3 font-tech text-[11px] text-red-500 tracking-widest">{mismatch}</p>}
+            {mismatch && <p className="mt-3 font-mono text-[11px] text-red-500 tracking-widest">{mismatch}</p>}
             {official && !match && (
-              <p className="mt-3 font-tech text-[11px] text-green tracking-widest">
+              <p className="mt-3 font-mono text-[11px] text-green tracking-widest">
                 SWITCH EXTENSION TO {formatAddress(official)}
               </p>
             )}

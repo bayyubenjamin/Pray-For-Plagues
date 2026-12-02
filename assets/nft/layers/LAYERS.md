@@ -47,8 +47,8 @@ sama; hanya warna glow yang beda per rarity (diatur kode saat composite).
 
 ## Warna glow per rarity (ditint saat composite)
 
-- Common `#22C55E` hijau, Rare `#3B82F6` biru, Epic `#A855F7` ungu,
-  Legendary `#EAB308` emas, Mythic `#EF4444` merah.
+- Common `#5ce848` hijau, Rare `#38b6ff` biru, Epic `#b45cff` ungu,
+  Legendary `#ffc63a` emas, Mythic `#ff3b30` merah.
 
 ## Catatan desain
 

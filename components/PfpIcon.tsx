@@ -17,7 +17,7 @@ export function PfpIcon({
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center w-9 h-9 border border-green/30 bg-darkGreen/40 text-green shadow-[0_0_12px_rgba(0,200,5,0.25)] ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center w-9 h-9 border border-green/30 bg-darkGreen/40 text-green shadow-[0_0_12px_rgba(92,232,72,0.25)] ${className}`}
     >
       <Icon size={size} strokeWidth={1.5} />
     </span>

@@ -53,7 +53,7 @@ export default function BackgroundMusic() {
         onClick={togglePlay}
         aria-label={isPlaying ? "Mute background music" : "Play background music"}
         aria-pressed={isPlaying}
-        className="w-8 h-8 flex items-center justify-center bg-black/80 border border-green text-green rounded-full shadow-[0_0_15px_rgba(74,222,128,0.6)] hover:bg-green hover:text-black transition backdrop-blur-lg"
+        className="w-8 h-8 flex items-center justify-center bg-black/80 border border-green text-green rounded-full shadow-[0_0_15px_rgba(92,232,72,0.6)] hover:bg-green hover:text-toxic-ink transition backdrop-blur-lg"
       >
         <span className="text-sm">{isPlaying ? '🔊' : '🔇'}</span>
       </button>

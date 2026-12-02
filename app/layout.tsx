@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Share_Tech_Mono } from "next/font/google";
+import { Anton, Archivo } from "next/font/google";
 import "./globals.css";
 import BackgroundMusic from "@/components/BackgroundMusic";
 import ClickSound from "@/components/ClickSound";
@@ -8,10 +8,18 @@ import Footer from "@/components/Footer";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import Providers from "@/components/Providers";
 
-const shareTechMono = Share_Tech_Mono({
+// Animation-page fonts (see README "Restyle"): Anton for headings,
+// Archivo for body. Loaded via next/font/google, self-hosted at build time.
+const anton = Anton({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-share-tech-mono",
+  variable: "--font-anton",
+});
+
+const archivo = Archivo({
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-archivo",
 });
 
 export const metadata: Metadata = {
@@ -28,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${shareTechMono.variable} font-tech antialiased min-h-screen flex flex-col relative bg-black text-white`}
+        className={`${anton.variable} ${archivo.variable} font-sans antialiased min-h-screen flex flex-col relative bg-black text-ink`}
       >
         <Providers>
           <BackgroundEffects />

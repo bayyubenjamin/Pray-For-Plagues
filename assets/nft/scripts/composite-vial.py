@@ -17,8 +17,8 @@ Usage (from the repo root):
              At potency 0 nothing is added.
 
 Rarity colours (match the project palette):
-  common #22C55E, rare #3B82F6, epic #A855F7,
-  legendary #EAB308, mythic #EF4444
+  common #5ce848, rare #38b6ff, epic #b45cff,
+  legendary #ffc63a, mythic #ff3b30
 """
 import argparse
 from pathlib import Path
@@ -29,11 +29,11 @@ ROOT = Path(__file__).resolve().parents[3]
 LAYERS = ROOT / "assets" / "nft" / "layers"
 
 RARITY_COLORS = {
-    "common": (34, 197, 94),
-    "rare": (59, 130, 246),
-    "epic": (168, 85, 247),
-    "legendary": (234, 179, 8),
-    "mythic": (239, 68, 68),
+    "common": (92, 232, 72),
+    "rare": (56, 182, 255),
+    "epic": (180, 92, 255),
+    "legendary": (255, 198, 58),
+    "mythic": (255, 59, 48),
 }
 
 

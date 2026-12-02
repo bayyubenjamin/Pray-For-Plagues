@@ -102,20 +102,20 @@ export default function WaitlistForm({
   };
 
   if (checking) {
-    return <p className="font-tech text-[11px] text-zinc-200 tracking-widest">CHECKING WAITLIST...</p>;
+    return <p className="font-mono text-[11px] text-ink tracking-widest">CHECKING WAITLIST...</p>;
   }
 
   if (joined) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="font-bangers text-2xl text-green text-aura tracking-widest">YOU ARE ON THE WAITLIST</p>
+        <p className="font-display text-2xl text-green text-aura tracking-widest">YOU ARE ON THE WAITLIST</p>
         {lockedWallet && (
-          <p className="font-tech text-[11px] text-green tracking-widest">
+          <p className="font-mono text-[11px] text-green tracking-widest">
             LOCKED WALLET {lockedWallet.slice(0, 6)}...{lockedWallet.slice(-4)}
           </p>
         )}
         {!hideTaskLink && (
-          <Link href="/task" className="px-6 py-3 bg-green text-black font-tech text-xs tracking-widest text-center">
+          <Link href="/task" className="px-6 py-3 bg-green text-toxic-ink font-mono text-xs tracking-widest text-center">
             OPEN TASK
           </Link>
         )}
@@ -126,11 +126,11 @@ export default function WaitlistForm({
   return (
     <div className="w-full flex flex-col gap-4">
       {hideSocialTasks ? (
-        <p className="font-tech text-[11px] text-zinc-200 tracking-widest leading-relaxed">
+        <p className="font-sans text-[11px] text-ink tracking-widest leading-relaxed">
           ONE X = ONE WALLET = ONE EMAIL — LOCKED AFTER JOIN.
         </p>
       ) : (
-        <ol className="font-tech text-[11px] text-zinc-200 tracking-widest leading-relaxed space-y-1">
+        <ol className="font-sans text-[11px] text-ink tracking-widest leading-relaxed space-y-1">
           <li>1. CONNECT X</li>
           <li>2. SOCIAL TASKS — 10S THEN CHECK</li>
           <li>3. PASTE WALLET + EMAIL</li>
@@ -138,22 +138,22 @@ export default function WaitlistForm({
       )}
 
       {!ready && (
-        <a href="/api/x/start" className="inline-block px-6 py-3 border border-green text-green font-tech text-xs tracking-widest text-center hover:bg-darkGreen box-aura">
+        <a href="/api/x/start" className="inline-block px-6 py-3 border border-green text-green font-mono text-xs tracking-widest text-center hover:bg-darkGreen box-aura">
           CONNECT X
         </a>
       )}
-      {ready && <p className="font-tech text-[11px] text-green tracking-widest">X CONNECTED @{handle}</p>}
+      {ready && <p className="font-mono text-[11px] text-green tracking-widest">X CONNECTED @{handle}</p>}
       {!hideSocialTasks && <SocialTasks enabled={ready} />}
 
       <form onSubmit={onSubmit} className="w-full flex flex-col gap-3">
-        <input value={wallet} disabled={!ready} onChange={(e) => setWallet(e.target.value)} placeholder="WALLET 0x..." className="w-full px-4 py-3 bg-black/80 border border-green/30 text-green font-tech text-base tracking-widest outline-none focus:border-green box-aura disabled:opacity-40" />
-        <input type="email" required disabled={!ready} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="EMAIL" className="w-full px-4 py-3 bg-black/80 border border-green/30 text-green font-tech text-base tracking-widest uppercase outline-none focus:border-green box-aura disabled:opacity-40" />
-        <input readOnly={refLocked} disabled={!ready && !refLocked} value={refCode} onChange={(e) => { if (!refLocked) setRefCode(e.target.value); }} placeholder="REF CODE (X HANDLE)" className="w-full px-4 py-3 bg-black/80 border border-green/30 text-green font-tech text-base tracking-widest outline-none focus:border-green box-aura disabled:opacity-40 read-only:opacity-70" />
-        {refLocked && <p className="font-tech text-[11px] text-green tracking-widest">REF LOCKED FROM INVITE LINK</p>}
-        <button type="submit" disabled={!ready || status === "loading"} className="px-8 py-3 bg-green text-black font-tech font-bold text-sm tracking-[0.2em] hover:bg-green-bright uppercase box-aura disabled:opacity-50">
+        <input value={wallet} disabled={!ready} onChange={(e) => setWallet(e.target.value)} placeholder="WALLET 0x..." className="w-full px-4 py-3 bg-black/80 border border-green/30 text-green font-mono text-base tracking-widest outline-none focus:border-green box-aura disabled:opacity-40" />
+        <input type="email" required disabled={!ready} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="EMAIL" className="w-full px-4 py-3 bg-black/80 border border-green/30 text-green font-mono text-base tracking-widest uppercase outline-none focus:border-green box-aura disabled:opacity-40" />
+        <input readOnly={refLocked} disabled={!ready && !refLocked} value={refCode} onChange={(e) => { if (!refLocked) setRefCode(e.target.value); }} placeholder="REF CODE (X HANDLE)" className="w-full px-4 py-3 bg-black/80 border border-green/30 text-green font-mono text-base tracking-widest outline-none focus:border-green box-aura disabled:opacity-40 read-only:opacity-70" />
+        {refLocked && <p className="font-mono text-[11px] text-green tracking-widest">REF LOCKED FROM INVITE LINK</p>}
+        <button type="submit" disabled={!ready || status === "loading"} className="px-8 py-3 bg-green text-toxic-ink font-mono font-bold text-sm tracking-[0.2em] hover:bg-green-bright uppercase box-aura disabled:bg-toxic-disabled disabled:text-toxic-disabled-text">
           {status === "loading" ? "SAVING..." : "JOIN WAITLIST"}
         </button>
-        {message && <p className={`font-tech text-xs tracking-widest ${status === "ok" ? "text-green" : "text-red-500"}`}>{message}</p>}
+        {message && <p className={`font-mono text-xs tracking-widest ${status === "ok" ? "text-green" : "text-red-500"}`}>{message}</p>}
       </form>
     </div>
   );

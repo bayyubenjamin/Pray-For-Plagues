@@ -14,20 +14,20 @@ export default function Home() {
       <section className="w-full min-h-screen flex flex-col items-center justify-center px-4 relative overflow-hidden">
         <ScrollReveal className="text-center max-w-4xl mx-auto z-20 flex flex-col items-center gap-4 sm:gap-6 mt-16 sm:mt-0">
           <PfpIcon icon={Biohazard} size={20} className="animate-hero-rise" />
-          <h1 className="animate-hero-rise font-bangers text-5xl sm:text-7xl md:text-[5.5rem] text-green tracking-wider text-aura leading-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
+          <h1 className="animate-hero-rise font-display text-5xl sm:text-7xl md:text-[5.5rem] text-green tracking-wider text-aura leading-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
             PRAY FOR PLAGUES
           </h1>
-          <p className="font-tech text-xs sm:text-sm md:text-base tracking-[0.2em] sm:tracking-[0.3em] uppercase max-w-2xl px-4 sm:px-6 py-2 card-panel border border-green/30 box-aura">
+          <p className="font-mono text-xs sm:text-sm md:text-base tracking-[0.2em] sm:tracking-[0.3em] uppercase max-w-2xl px-4 sm:px-6 py-2 card-panel border border-green/30 box-aura">
             THE PLAGUE HAS ARRIVED ON <span className="text-green font-bold">ROBINHOOD</span> CHAIN.
           </p>
-          <p className="font-tech text-xs sm:text-sm tracking-[0.2em] text-zinc-200 uppercase">
+          <p className="font-mono text-xs sm:text-sm tracking-[0.2em] text-ink uppercase">
             Mint on OpenSea. Use the vial here.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-4 w-full sm:w-auto px-6 sm:px-0">
-            <EnterLabButton className="px-8 sm:px-10 py-3.5 sm:py-4 bg-green text-black font-tech font-bold text-sm sm:text-lg tracking-[0.2em] hover:bg-green-bright transition-colors uppercase text-center box-aura" />
+            <EnterLabButton className="px-8 sm:px-10 py-3.5 sm:py-4 bg-green text-toxic-ink font-mono font-bold text-sm sm:text-lg tracking-[0.2em] hover:bg-green-bright transition-colors uppercase text-center box-aura" />
             <Link
               href="/inventory"
-              className="px-8 sm:px-10 py-3.5 sm:py-4 card-panel border border-green text-green font-tech font-bold text-sm sm:text-lg tracking-[0.2em] hover:bg-darkGreen transition-colors uppercase text-center box-aura"
+              className="px-8 sm:px-10 py-3.5 sm:py-4 card-panel border border-green text-green font-mono font-bold text-sm sm:text-lg tracking-[0.2em] hover:bg-darkGreen transition-colors uppercase text-center box-aura"
             >
               INVENTORY
             </Link>
@@ -43,7 +43,7 @@ export default function Home() {
           <ProtocolRoadmap />
         </ScrollReveal>
         <div className="text-center mt-8">
-          <a href={OPENSEA_MINT} target="_blank" rel="noreferrer" className="font-tech text-xs tracking-widest text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
+          <a href={OPENSEA_MINT} target="_blank" rel="noreferrer" className="font-mono text-xs tracking-widest text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
             OPENSEA MINT
           </a>
         </div>
@@ -53,12 +53,12 @@ export default function Home() {
         <ScrollReveal>
           <SectionTitle title="ANTIDOTE UTILITY" subtitle="WHAT A HELD VIAL DOES" />
         </ScrollReveal>
-        <p className="text-center font-tech text-xs tracking-[0.25em] text-zinc-200 uppercase">
+        <p className="text-center font-mono text-xs tracking-[0.25em] text-ink uppercase">
           Strain preview — illustrative stats only · Real stats come after mint
         </p>
         <NftPreviewGrid />
         <div className="text-center mt-8">
-          <Link href="/inventory" className="font-tech text-xs tracking-widest text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
+          <Link href="/inventory" className="font-mono text-xs tracking-widest text-green hover:text-green-bright underline underline-offset-4 decoration-green/40">
             OPEN INVENTORY
           </Link>
         </div>

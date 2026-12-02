@@ -89,7 +89,7 @@ export default function SocialTasks({ enabled = false }: { enabled?: boolean }) 
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-200 mb-1">
+      <p className="font-mono text-[11px] tracking-[0.2em] text-ink mb-1">
         {doneCount}/{tasks.length} DONE — EACH TASK OPENS X, THEN CHECKS AFTER 10S
       </p>
       {tasks.map((action, i) => {
@@ -108,18 +108,18 @@ export default function SocialTasks({ enabled = false }: { enabled?: boolean }) 
                 : "border-green/25 hover:border-green/60 hover:bg-darkGreen disabled:opacity-45"
             }`}
           >
-            <span className="font-tech text-xs text-zinc-400 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-xs text-faint shrink-0">{String(i + 1).padStart(2, "0")}</span>
             <PfpIconInline icon={TASK_ICONS[action.id] ?? AtSign} size={16} className="text-green" />
             <span className="flex-1 min-w-0">
-              <span className="block font-tech text-sm tracking-widest text-white">{action.label}</span>
-              <span className="block font-tech text-[11px] tracking-widest text-zinc-200 mt-0.5">
+              <span className="block font-mono text-sm tracking-widest text-white">{action.label}</span>
+              <span className="block font-mono text-[11px] tracking-widest text-ink mt-0.5">
                 {HINTS[action.id] || ""}
               </span>
             </span>
-            <span className="font-tech text-xs tracking-widest text-green shrink-0">+{action.points} PTS</span>
+            <span className="font-mono text-xs tracking-widest text-green shrink-0">+{action.points} PTS</span>
             <span
-              className={`font-tech text-[11px] tracking-widest shrink-0 w-[74px] text-right ${
-                isDone ? "text-green" : "text-zinc-300"
+              className={`font-mono text-[11px] tracking-widest shrink-0 w-[74px] text-right ${
+                isDone ? "text-green" : "text-muted"
               }`}
             >
               {status}
