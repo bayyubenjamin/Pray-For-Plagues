@@ -11,22 +11,22 @@ import { Droplet, Shield, Zap } from "lucide-react";
 import { PfpIconInline } from "@/components/PfpIcon";
 
 const RARITY_COLORS = {
-  COMMON: "text-zinc-200 border-zinc-400/40",
-  RARE: "text-blue-400 border-blue-400/40",
-  EPIC: "text-purple-400 border-purple-400/40",
-  LEGENDARY: "text-yellow-400 border-yellow-400/40",
-  MYTHIC: "text-red-400 border-red-400/40",
+  COMMON: "text-rarity-common border-rarity-common/40",
+  RARE: "text-rarity-rare border-rarity-rare/40",
+  EPIC: "text-rarity-epic border-rarity-epic/40",
+  LEGENDARY: "text-rarity-legendary border-rarity-legendary/40",
+  MYTHIC: "text-rarity-mythic border-rarity-mythic/40",
 };
 
 function StatBar({ label, value, icon }: { label: string; value: number; icon?: LucideIcon }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-tech text-[11px] tracking-[0.2em] text-zinc-200 flex items-center gap-1.5">
+        <p className="font-mono text-[11px] tracking-[0.2em] text-ink flex items-center gap-1.5">
           {icon && <PfpIconInline icon={icon} size={13} className="text-green" />}
           {label}
         </p>
-        <p className="font-tech text-sm text-green">{value.toFixed(1)}</p>
+        <p className="font-sans text-sm text-green">{value.toFixed(1)}</p>
       </div>
       <div className="mt-1 h-1 bg-green/10">
         <div className="h-full bg-green" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
@@ -73,8 +73,8 @@ export default function NftDetailModal({
       <button type="button" className="absolute inset-0 bg-black/85" onClick={onClose} aria-label="Close" />
       <div className="animate-modal relative w-full max-w-2xl border border-green/40 bg-black panel-border max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-green/15 bg-black px-5 sm:px-6 py-3">
-          <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-200">STRAIN #{nft.id}</p>
-          <button type="button" onClick={onClose} className="font-tech text-xs tracking-widest text-zinc-300 hover:text-green">
+          <p className="font-mono text-[11px] tracking-[0.25em] text-ink">STRAIN #{nft.id}</p>
+          <button type="button" onClick={onClose} className="font-mono text-xs tracking-widest text-muted hover:text-green">
             CLOSE
           </button>
         </div>
@@ -95,27 +95,27 @@ export default function NftDetailModal({
           <div className="p-5 sm:p-6 flex flex-col gap-5">
             <div>
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-bangers text-3xl sm:text-4xl text-green tracking-wide leading-none">{nft.rarity}</h3>
-                <span className={cn("shrink-0 text-[11px] px-2 py-0.5 border uppercase font-tech tracking-wider", RARITY_COLORS[nft.rarity])}>
+                <h3 className="font-display text-3xl sm:text-4xl text-green tracking-wide leading-none">{nft.rarity}</h3>
+                <span className={cn("shrink-0 text-[11px] px-2 py-0.5 border uppercase font-mono tracking-wider", RARITY_COLORS[nft.rarity])}>
                   LV {nft.level}
                 </span>
               </div>
-              {spec?.line && <p className="mt-2 font-tech text-sm leading-relaxed text-zinc-200">{spec.line}</p>}
-              {spec?.perk && <p className="mt-1 font-tech text-xs tracking-widest text-green">{spec.perk}</p>}
+              {spec?.line && <p className="mt-2 font-sans text-sm leading-relaxed text-ink">{spec.line}</p>}
+              {spec?.perk && <p className="mt-1 font-mono text-xs tracking-widest text-green">{spec.perk}</p>}
             </div>
 
             <div className="grid grid-cols-3 gap-3 border-y border-green/15 py-4">
               <div>
-                <p className="font-tech text-[11px] tracking-widest text-zinc-200">SUPPLY</p>
-                <p className="mt-1 font-bangers text-2xl text-green leading-none">{spec?.supply.toLocaleString()}</p>
+                <p className="font-mono text-[11px] tracking-widest text-ink">SUPPLY</p>
+                <p className="mt-1 font-display text-2xl text-green leading-none">{spec?.supply.toLocaleString()}</p>
               </div>
               <div>
-                <p className="font-tech text-[11px] tracking-widest text-zinc-200">TOKEN RANGE</p>
-                <p className="mt-1 font-tech text-sm text-white">{spec?.range}</p>
+                <p className="font-mono text-[11px] tracking-widest text-ink">TOKEN RANGE</p>
+                <p className="mt-1 font-sans text-sm text-white">{spec?.range}</p>
               </div>
               <div>
-                <p className="font-tech text-[11px] tracking-widest text-zinc-200">DOSE</p>
-                <p className="mt-1 font-tech text-sm text-white">{spec?.dose}</p>
+                <p className="font-mono text-[11px] tracking-widest text-ink">DOSE</p>
+                <p className="mt-1 font-sans text-sm text-white">{spec?.dose}</p>
               </div>
             </div>
 
@@ -126,25 +126,25 @@ export default function NftDetailModal({
             </div>
 
             <div>
-              <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-200 mb-2">TRAITS</p>
+              <p className="font-mono text-[11px] tracking-[0.25em] text-ink mb-2">TRAITS</p>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
                 {traits.map(([label, value]) => (
                   <div key={label} className="flex items-baseline justify-between gap-2 border-b border-green/10 pb-1">
-                    <dt className="font-tech text-[11px] tracking-widest text-zinc-200">{label}</dt>
-                    <dd className="font-tech text-xs text-white text-right">{value}</dd>
+                    <dt className="font-mono text-[11px] tracking-widest text-ink">{label}</dt>
+                    <dd className="font-sans text-xs text-white text-right">{value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
 
             <div>
-              <p className="font-tech text-[11px] tracking-[0.25em] text-zinc-200">PLANNED DISTRIBUTION — 2,000 VIALS</p>
-              <p className="mt-1 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
+              <p className="font-mono text-[11px] tracking-[0.25em] text-ink">PLANNED DISTRIBUTION — 2,000 VIALS</p>
+              <p className="mt-1 font-sans text-[13px] leading-relaxed tracking-wide text-ink">
                 LAB RULES COME WITH THE CONTRACTS.
               </p>
-              <table className="mt-3 w-full text-left font-tech">
+              <table className="mt-3 w-full text-left font-sans">
                 <thead>
-                  <tr className="border-y border-green/20 text-zinc-200 text-[11px] tracking-widest">
+                  <tr className="border-y border-green/20 text-ink text-[11px] tracking-widest">
                     <th className="py-2 pr-2">TIER</th>
                     <th className="py-2 pr-2">COUNT</th>
                     <th className="py-2">NOTE</th>
@@ -160,21 +160,21 @@ export default function NftDetailModal({
                         {s.rarity}
                       </td>
                       <td className="py-2 pr-2 text-xs text-white">{s.supply.toLocaleString()}</td>
-                      <td className="py-2 text-xs leading-relaxed text-zinc-200">{s.line}</td>
+                      <td className="py-2 text-xs leading-relaxed text-ink">{s.line}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <p className="font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
+            <p className="font-sans text-[13px] leading-relaxed tracking-wide text-ink">
               STRAIN PREVIEW — ILLUSTRATIVE STATS ONLY. REAL STATS COME AFTER MINT.
             </p>
             <a
               href={OPENSEA_MINT}
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3 border border-green text-green font-tech text-xs tracking-widest text-center hover:bg-darkGreen"
+              className="px-6 py-3 border border-green text-green font-mono text-xs tracking-widest text-center hover:bg-darkGreen"
             >
               VIEW ON OPENSEA
             </a>

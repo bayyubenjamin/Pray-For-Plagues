@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 import { RARITY_SPECS } from "@/lib/protocol";
 
 const RARITY_COLORS = {
-  COMMON: "text-zinc-300 border-gray/30",
-  RARE: "text-blue-400 border-blue-400/30",
-  EPIC: "text-purple-500 border-purple-500/30",
-  LEGENDARY: "text-yellow-500 border-yellow-500/30",
-  MYTHIC: "text-red-500 border-red-500/30",
+  COMMON: "text-rarity-common border-rarity-common/30",
+  RARE: "text-rarity-rare border-rarity-rare/30",
+  EPIC: "text-rarity-epic border-rarity-epic/30",
+  LEGENDARY: "text-rarity-legendary border-rarity-legendary/30",
+  MYTHIC: "text-rarity-mythic border-rarity-mythic/30",
 };
 
 export default function AntidoteCard({
@@ -52,26 +52,26 @@ export default function AntidoteCard({
         )}
         {dim && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/70">
-            <span className="font-bangers text-2xl sm:text-3xl text-green text-aura tracking-widest">EMPTY</span>
+            <span className="font-display text-2xl sm:text-3xl text-green text-aura tracking-widest">EMPTY</span>
           </div>
         )}
       </div>
 
       <div className={`flex items-start justify-between gap-2 ${dim ? "blur-[2px] opacity-50" : ""}`}>
         <div>
-          <p className="font-tech text-green text-xs tracking-widest">#{nft.id}</p>
-          <p className="font-tech text-white text-sm">LV {nft.level}</p>
+          <p className="font-mono text-green text-xs tracking-widest">#{nft.id}</p>
+          <p className="font-sans text-white text-sm">LV {nft.level}</p>
         </div>
-        <span className={cn("text-[11px] px-2 py-0.5 border uppercase font-tech tracking-wider", RARITY_COLORS[nft.rarity])}>
+        <span className={cn("text-[11px] px-2 py-0.5 border uppercase font-mono tracking-wider", RARITY_COLORS[nft.rarity])}>
           {nft.rarity}
         </span>
       </div>
 
       {briefing && caption && (
-        <p className="font-tech text-xs leading-relaxed text-zinc-200">{caption}</p>
+        <p className="font-sans text-xs leading-relaxed text-ink">{caption}</p>
       )}
 
-      <span className="mt-auto block w-full py-2.5 border border-green/30 text-green font-tech uppercase text-xs tracking-[0.2em] text-center group-hover:bg-darkGreen transition-colors">
+      <span className="mt-auto block w-full py-2.5 border border-green/30 text-green font-mono uppercase text-xs tracking-[0.2em] text-center group-hover:bg-darkGreen transition-colors">
         VIEW DETAILS
       </span>
     </article>

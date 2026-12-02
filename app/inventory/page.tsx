@@ -43,15 +43,15 @@ export default function InventoryPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-8">
         <PanelCard title="WALLET" icon={Wallet} compact>
-          <p className="font-tech text-sm text-green tracking-widest truncate">
+          <p className="font-mono text-sm text-green tracking-widest truncate">
             {isConnected && address ? formatAddress(address) : "—"}
           </p>
         </PanelCard>
         <PanelCard title="VIALS" icon={Package} compact>
-          <p className="font-bangers text-3xl text-green text-aura leading-none">{ownedCount}</p>
+          <p className="font-display text-3xl text-green text-aura leading-none">{ownedCount}</p>
         </PanelCard>
         <PanelCard title="NETWORK" icon={Link2} compact>
-          <p className="font-tech text-sm text-green tracking-widest">ROBINHOOD 4663</p>
+          <p className="font-mono text-sm text-green tracking-widest">ROBINHOOD 4663</p>
         </PanelCard>
       </div>
 
@@ -72,30 +72,30 @@ export default function InventoryPage() {
               />
             </div>
             <div className="p-6 sm:p-8">
-              <p className="font-tech text-xs tracking-[0.25em] text-zinc-200">COLLECTION</p>
-              <h3 className="mt-2 font-bangers text-3xl sm:text-4xl text-green tracking-wide">ANTIDOTE VIALS</h3>
-              <p className="mt-4 max-w-xl font-tech text-sm leading-relaxed text-zinc-200">
+              <p className="font-mono text-xs tracking-[0.25em] text-ink">COLLECTION</p>
+              <h3 className="mt-2 font-display text-3xl sm:text-4xl text-green tracking-wide">ANTIDOTE VIALS</h3>
+              <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-ink">
                 A vial is an NFT on Robinhood Chain. This page lists only tokens in the connected wallet — minting happens on OpenSea.
               </p>
               <div className="mt-6 flex flex-wrap gap-6">
                 <div>
-                  <p className="font-tech text-[11px] tracking-widest text-zinc-200">SUPPLY</p>
-                  <p className="font-bangers text-2xl text-green leading-none mt-1">{SUPPLY.toLocaleString()}</p>
+                  <p className="font-mono text-[11px] tracking-widest text-ink">SUPPLY</p>
+                  <p className="font-display text-2xl text-green leading-none mt-1">{SUPPLY.toLocaleString()}</p>
                 </div>
                 <div>
-                  <p className="font-tech text-[11px] tracking-widest text-zinc-200">IN THIS WALLET</p>
-                  <p className="font-bangers text-2xl text-green leading-none mt-1">{ownedCount}</p>
+                  <p className="font-mono text-[11px] tracking-widest text-ink">IN THIS WALLET</p>
+                  <p className="font-display text-2xl text-green leading-none mt-1">{ownedCount}</p>
                 </div>
                 <div>
-                  <p className="font-tech text-[11px] tracking-widest text-zinc-200">STATUS</p>
-                  <p className="font-tech text-sm text-green tracking-widest mt-2">{statusText}</p>
+                  <p className="font-mono text-[11px] tracking-widest text-ink">STATUS</p>
+                  <p className="font-mono text-sm text-green tracking-widest mt-2">{statusText}</p>
                 </div>
               </div>
               <a
                 href={OPENSEA_MINT}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block mt-8 px-6 py-3 border border-green text-green font-tech text-xs tracking-widest hover:bg-darkGreen"
+                className="inline-block mt-8 px-6 py-3 border border-green text-green font-mono text-xs tracking-widest hover:bg-darkGreen"
               >
                 VIEW ON OPENSEA
               </a>
@@ -104,8 +104,8 @@ export default function InventoryPage() {
         </div>
 
         <div className="card-panel cv-auto p-4 sm:p-6">
-          <p className="font-tech text-xs tracking-[0.25em] text-zinc-200">THE FIVE STRAINS</p>
-          <h3 className="mt-2 font-bangers text-2xl sm:text-3xl text-green tracking-wide">VIAL ART BY RARITY</h3>
+          <p className="font-mono text-xs tracking-[0.25em] text-ink">THE FIVE STRAINS</p>
+          <h3 className="mt-2 font-display text-2xl sm:text-3xl text-green tracking-wide">VIAL ART BY RARITY</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5">
             {RARITY_SPECS.map((spec) => (
               <button
@@ -125,13 +125,13 @@ export default function InventoryPage() {
                   />
                 </div>
                 <div className="p-2 flex items-center justify-between gap-2">
-                  <span className="font-tech text-[11px] tracking-widest text-green">{spec.rarity}</span>
-                  <span className="font-tech text-[11px] tracking-widest text-zinc-200">{spec.supply.toLocaleString()}</span>
+                  <span className="font-mono text-[11px] tracking-widest text-green">{spec.rarity}</span>
+                  <span className="font-mono text-[11px] tracking-widest text-ink">{spec.supply.toLocaleString()}</span>
                 </div>
               </button>
             ))}
           </div>
-          <p className="mt-3 font-tech text-[11px] tracking-widest text-zinc-200">TAP A VIAL FOR FULL DETAILS</p>
+          <p className="mt-3 font-mono text-[11px] tracking-widest text-ink">TAP A VIAL FOR FULL DETAILS</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-3">
@@ -153,19 +153,19 @@ export default function InventoryPage() {
             },
           ].map((item) => (
             <PanelCard key={item.title} title={item.title} icon={item.icon}>
-              <p className="font-tech text-sm leading-relaxed text-zinc-200">{item.body}</p>
+              <p className="font-sans text-sm leading-relaxed text-ink">{item.body}</p>
             </PanelCard>
           ))}
         </div>
 
         <PanelCard title="RARITY BANDS" icon={Layers}>
-          <p className="mb-4 font-tech text-sm leading-relaxed text-zinc-200">
+          <p className="mb-4 font-sans text-sm leading-relaxed text-ink">
             Planned distribution for {SUPPLY.toLocaleString()} vials. Lab rules come with the contracts.
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-left font-tech text-sm">
+            <table className="w-full text-left font-sans text-sm">
               <thead>
-                <tr className="border-y border-green/20 text-zinc-200 text-xs tracking-widest">
+                <tr className="border-y border-green/20 text-ink text-xs tracking-widest">
                   <th className="py-3 pr-4">TIER</th>
                   <th className="py-3 pr-4">COUNT</th>
                   <th className="py-3">NOTE</th>
@@ -176,7 +176,7 @@ export default function InventoryPage() {
                   <tr key={spec.rarity} className="border-b border-green/10">
                     <td className="py-3 pr-4 text-green tracking-widest">{spec.rarity}</td>
                     <td className="py-3 pr-4 text-white">{spec.supply.toLocaleString()}</td>
-                    <td className="py-3 text-zinc-300">{spec.line}</td>
+                    <td className="py-3 text-muted">{spec.line}</td>
                   </tr>
                 ))}
               </tbody>
@@ -186,12 +186,12 @@ export default function InventoryPage() {
 
         <div className="border border-dashed border-green/20 px-6 py-14 text-center flex flex-col items-center">
           <PfpIcon icon={Package} className="mb-4" />
-          <p className="font-tech text-xs tracking-[0.3em] text-zinc-200">OWNED</p>
-          <p className="mt-3 font-bangers text-3xl text-green tracking-wide">
+          <p className="font-mono text-xs tracking-[0.3em] text-ink">OWNED</p>
+          <p className="mt-3 font-display text-3xl text-green tracking-wide">
             {ownedCount > 0 ? `${ownedCount} VIAL${ownedCount > 1 ? "S" : ""} IN WALLET` : "NO VIALS IN WALLET"}
           </p>
-          <p className="mt-3 font-tech text-xs text-zinc-200 tracking-widest">CONNECT A WALLET THAT HOLDS ONE</p>
-          <p className="mt-2 font-tech text-xs text-zinc-200 tracking-widest">
+          <p className="mt-3 font-mono text-xs text-ink tracking-widest">CONNECT A WALLET THAT HOLDS ONE</p>
+          <p className="mt-2 font-mono text-xs text-ink tracking-widest">
             {owned.status === "not-minted"
               ? "COLLECTION NOT DEPLOYED YET — OWNERSHIP IS CHECKED ON-CHAIN ONCE THE CONTRACT EXISTS"
               : owned.status === "live"

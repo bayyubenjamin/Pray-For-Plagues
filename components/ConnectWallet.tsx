@@ -152,13 +152,13 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
 
   const help = (
     <div className="mt-2 w-72 max-w-[80vw] border border-green/30 bg-black p-4 text-left">
-      <p className="font-tech text-[11px] tracking-widest text-green">NO WALLET DETECTED</p>
+      <p className="font-mono text-[11px] tracking-widest text-green">NO WALLET DETECTED</p>
       {isMobile ? (
-        <p className="mt-2 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
+        <p className="mt-2 font-sans text-[13px] leading-relaxed tracking-wide text-ink">
           OPEN THIS SITE FROM YOUR WALLET APP BROWSER — METAMASK, OKX, OR RAINBOW — THEN TAP CONNECT AGAIN.
         </p>
       ) : (
-        <p className="mt-2 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
+        <p className="mt-2 font-sans text-[13px] leading-relaxed tracking-wide text-ink">
           INSTALL THE METAMASK EXTENSION, REFRESH THE PAGE, THEN TAP CONNECT AGAIN.
         </p>
       )}
@@ -169,12 +169,12 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
             setShowHelp(false);
             handleWalletConnect();
           }}
-          className="mt-3 w-full px-4 py-2 border border-green text-green font-tech text-xs tracking-widest hover:bg-darkGreen"
+          className="mt-3 w-full px-4 py-2 border border-green text-green font-mono text-xs tracking-widest hover:bg-darkGreen"
         >
           SCAN QR — WALLETCONNECT
         </button>
       ) : (
-        <p className="mt-2 font-tech text-[13px] leading-relaxed tracking-wide text-zinc-200">
+        <p className="mt-2 font-sans text-[13px] leading-relaxed tracking-wide text-ink">
           WALLETCONNECT (QR) IS NOT SET UP YET — IT NEEDS A PROJECT ID.
         </p>
       )}
@@ -184,7 +184,7 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           setShowHelp(false);
           handleConnect();
         }}
-        className="mt-3 w-full px-4 py-2 border border-green text-green font-tech text-xs tracking-widest hover:bg-darkGreen"
+        className="mt-3 w-full px-4 py-2 border border-green text-green font-mono text-xs tracking-widest hover:bg-darkGreen"
       >
         TRY AGAIN
       </button>
@@ -198,18 +198,18 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           <button
             onClick={() => switchChain({ chainId: robinhoodChain.id })}
             disabled={isSwitching}
-            className="px-4 py-2 bg-green text-black font-tech font-bold uppercase text-xs sm:text-sm tracking-wider hover:bg-green-bright disabled:opacity-50"
+            className="px-4 py-2 bg-green text-toxic-ink font-mono font-bold uppercase text-xs sm:text-sm tracking-wider hover:bg-green-bright disabled:bg-toxic-disabled disabled:text-toxic-disabled-text"
           >
             {isSwitching ? "SWITCHING..." : compact ? "SWITCH NETWORK" : "SWITCH TO ROBINHOOD"}
           </button>
           <button
             type="button"
             onClick={() => disconnect()}
-            className="font-tech text-[11px] tracking-widest text-zinc-200 hover:text-green"
+            className="font-mono text-[11px] tracking-widest text-ink hover:text-green"
           >
             DISCONNECT {formatAddress(address)}
           </button>
-          {(notice || errorNotice) && <p className="font-tech text-[11px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
+          {(notice || errorNotice) && <p className="font-mono text-[11px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
         </div>
       );
     }
@@ -217,13 +217,13 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
       <div className="relative">
         <button
           onClick={() => setShowDropdown((v) => !v)}
-          className="px-3 py-2 bg-darkGreen border border-green text-green font-tech hover:bg-green/10 uppercase text-xs sm:text-sm tracking-wider"
+          className="px-3 py-2 bg-darkGreen border border-green text-green font-mono hover:bg-green/10 uppercase text-xs sm:text-sm tracking-wider"
         >
           {formatAddress(address)}
         </button>
         {showDropdown && (
           <div className="absolute right-0 mt-2 w-52 bg-deep border border-green/30 panel-border z-50">
-            <div className="p-2 border-b border-green/20 text-[11px] text-zinc-200 uppercase tracking-widest">
+            <div className="p-2 border-b border-green/20 text-[11px] text-ink uppercase tracking-widest">
               ROBINHOOD CHAIN
             </div>
             <Link href="/profile" onClick={() => setShowDropdown(false)} className="block w-full text-left px-4 py-3 text-xs text-white hover:bg-darkGreen">
@@ -249,7 +249,7 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
 
   return (
     <div className="relative flex flex-col items-end gap-1 max-w-[240px]">
-      <button onClick={handleConnect} disabled={isPending} className="px-4 py-2 border border-green text-green bg-black hover:bg-darkGreen font-tech uppercase text-xs sm:text-sm tracking-wider box-aura disabled:opacity-50 inline-flex items-center gap-2">
+      <button onClick={handleConnect} disabled={isPending} className="px-4 py-2 border border-green text-green bg-black hover:bg-darkGreen font-mono uppercase text-xs sm:text-sm tracking-wider box-aura disabled:opacity-50 inline-flex items-center gap-2">
         <PfpIconInline icon={Wallet} size={16} />
         {isPending ? "CONNECTING..." : "CONNECT WALLET"}
       </button>
@@ -258,14 +258,14 @@ export default function ConnectWallet({ compact }: { compact?: boolean }) {
           type="button"
           onClick={handleWalletConnect}
           disabled={isPending}
-          className="font-tech text-[11px] tracking-widest text-zinc-200 hover:text-green disabled:opacity-50 inline-flex items-center gap-1.5"
+          className="font-mono text-[11px] tracking-widest text-ink hover:text-green disabled:opacity-50 inline-flex items-center gap-1.5"
         >
           <PfpIconInline icon={QrCode} size={13} />
           OR SCAN QR — WALLETCONNECT
         </button>
       )}
-      {mismatch && <p className="font-tech text-[11px] text-red-500 tracking-widest text-right">{mismatch}</p>}
-      {(notice || errorNotice) && <p className="font-tech text-[11px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
+      {mismatch && <p className="font-mono text-[11px] text-red-500 tracking-widest text-right">{mismatch}</p>}
+      {(notice || errorNotice) && <p className="font-mono text-[11px] text-red-500 tracking-widest text-right">{notice || errorNotice}</p>}
       {showHelp && help}
     </div>
   );

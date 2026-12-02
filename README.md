@@ -239,6 +239,29 @@ argument order MUST match the deployed Lab contract, or the calls revert.
 - Avoid nested boxes: one panel, one border. A table inside a panel
   uses divider lines only, no second outer border.
 
+## Restyle
+
+- Colors and fonts match the "Animasi Buka Pack" example page exactly.
+  Backgrounds were NOT changed (page bg, panel/card backgrounds, hero
+  video, `bg-*` utilities) and no pack-opening feature was added.
+- Fonts (via `next/font/google`, self-hosted at build time, in
+  `app/layout.tsx`): headings `Anton` 400 UPPERCASE (`font-display`,
+  fallback Archivo, sans-serif); body `Archivo` 400–800 (`font-sans`,
+  fallback system-ui, -apple-system, Segoe UI, sans-serif); labels
+  `ui-monospace, SF Mono, Menlo, Consolas, monospace` (`font-mono`).
+  The old Plague/Bangers/Share Tech Mono stacks are gone; the local
+  files `app/fonts/plague.otf` and `app/fonts/bangers-digits.woff2`
+  are left in place, unused — do not delete binaries via the API.
+- Text tokens (`tailwind.config.ts`): ink `#ecf4ec` (headings + main
+  body), muted `#97ab9c` (secondary), faint `#5f7263` (faint labels).
+  Green accent/glow: toxic `#5ce848`. Buttons: bg toxic, text
+  `#06130a` (`text-toxic-ink`); disabled bg `#33502c`, text `#a9c4a4`.
+- Rarity colors: Common `#5ce848`, Rare `#38b6ff`, Epic `#b45cff`,
+  Legendary `#ffc63a`, Mythic `#ff3b30` — in `lib/protocol.ts`
+  (`RaritySpec.color`), `lib/vial-layers.ts` (`RARITY_GLOW_COLORS`),
+  `assets/nft/scripts/composite-vial.py` (`RARITY_COLORS`), and the
+  `rarity.*` Tailwind colors used by the rarity badges.
+
 ## Repository map
 
 ```
