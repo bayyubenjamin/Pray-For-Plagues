@@ -5,17 +5,17 @@ export default function Footer() {
   return (
     <footer className="w-full border-t border-green/10 bg-deep/80 py-8 z-10 relative">
       <div className="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-6">
-        <div className="text-center font-display text-2xl text-muted tracking-wider">
+        <div className="text-center font-bangers text-2xl text-zinc-300 tracking-wider">
           <p>THE PLAGUE IS REAL.</p>
           <p>THE CURE IS RARE.</p>
         </div>
-        <div className="flex flex-wrap justify-center gap-6 text-xs text-muted font-mono tracking-widest">
+        <div className="flex flex-wrap justify-center gap-6 text-xs text-zinc-300 font-tech tracking-widest">
           <a href="https://x.com/pfphood" target="_blank" rel="noreferrer" className="hover:text-green transition-colors">X</a>
           <a href={OPENSEA_MINT} target="_blank" rel="noreferrer" className="hover:text-green transition-colors">OPENSEA</a>
           <Link href="/inventory" className="hover:text-green transition-colors">INVENTORY</Link>
           <Link href="/task" className="hover:text-green transition-colors">WAITLIST</Link>
         </div>
-        <div className="text-[11px] text-ink uppercase">
+        <div className="text-[11px] text-zinc-200 uppercase">
           MINT ON OPENSEA · UTILITY ON THIS LAB
         </div>
       </div>
